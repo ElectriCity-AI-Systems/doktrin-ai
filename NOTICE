@@ -30,7 +30,9 @@ verbatim as part of running this software for a permitted noncommercial
 purpose), or create derivative works from them without prior written permission:
 
   * The DOKTRIN / "System-Doktrin 8.0" doctrine text and any successor
-    versions, including "Doktrin04.04.2026-Version-8.0.txt".
+    versions (e.g. "Doktrin04.04.2026-Version-8.0.txt"). This master text is
+    PROPRIETARY and is NOT included in the public distribution. The software
+    runs without it (it degrades to the in-code doctrine constants).
   * The DOKTRIN-AI safety model and fail-closed governance design
     (doctrine state machine, can_apply_change gating logic, resonance model).
   * The overall system architecture, module composition, and the

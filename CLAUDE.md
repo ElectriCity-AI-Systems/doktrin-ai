@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-DOKTRIN-AI is a local-first, fail-closed Ubuntu control plane governed by "System-Doktrin 8.0" (the master text in `Doktrin04.04.2026-Version-8.0.txt`). It is a single Flask app plus ~70 modules implementing telemetry, runtime/GPU security adapters, an evidence graph, fleet intelligence, predictive risk, a supply-chain trust fabric (SBOM/AIBOM/provenance/attestation), release distribution, and a "Doctrine Brain" that fuses all of these into one prioritization and blocking decision.
+DOKTRIN-AI is a local-first, fail-closed Ubuntu control plane governed by "System-Doktrin 8.0" (the master text `Doktrin04.04.2026-Version-8.0.txt` is **proprietary and not included in the public repo**; the app degrades to in-code doctrine constants when it is absent — see `modules/doctrine_v8.py`). It is a single Flask app plus ~70 modules implementing telemetry, runtime/GPU security adapters, an evidence graph, fleet intelligence, predictive risk, a supply-chain trust fabric (SBOM/AIBOM/provenance/attestation), release distribution, and a "Doctrine Brain" that fuses all of these into one prioritization and blocking decision.
 
 Most code, comments, log messages, and docs are in **German**. Match that when editing.
 

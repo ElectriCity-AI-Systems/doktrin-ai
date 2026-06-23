@@ -161,7 +161,20 @@ class DoctrineDocument:
 
 
 def load_document() -> DoctrineDocument:
-    content = DOCTRINE_PATH.read_text(encoding="utf-8", errors="ignore")
+    # Der Doktrin-Volltext ist proprietaer und NICHT Teil der oeffentlichen
+    # Distribution (siehe NOTICE). Fehlt die Datei, degradiert die App sauber
+    # auf die im Code hinterlegten Doktrin-Konstanten (fail-closed bleibt aktiv).
+    try:
+        content = DOCTRINE_PATH.read_text(encoding="utf-8", errors="ignore")
+    except FileNotFoundError:
+        return DoctrineDocument(
+            title=f"SYSTEM-DOKTRIN {DOCTRINE_VERSION}",
+            subtitle="Doktrin-Volltext proprietaer (nicht enthalten) - Betrieb ueber Code-Konstanten.",
+            version=DOCTRINE_VERSION,
+            source_path=str(DOCTRINE_PATH),
+            sha256="",
+            sections=[],
+        )
     lines = content.splitlines()
     title = lines[0].strip() if lines else f"SYSTEM-DOKTRIN {DOCTRINE_VERSION}"
     subtitle = lines[1].strip() if len(lines) > 1 else ""

@@ -19,6 +19,11 @@ config/operator_tokens.*.json
 config/license_signing_key.pem
 config/license.json
 
+# Proprietary doctrine master text — NOT distributed publicly (see NOTICE).
+# The app degrades gracefully to in-code doctrine constants when it is absent.
+Doktrin04.04.2026-Version-8.0.txt
+Doktrin*.txt
+
 # --- Python ---
 __pycache__/
 *.py[cod]
