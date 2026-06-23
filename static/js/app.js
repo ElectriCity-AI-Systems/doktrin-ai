@@ -17,7 +17,6 @@ let currentPage = 'overview';
 let lastStatus = null;
 let lastAutonomy = null;
 let lastThreatLevel = 'LOW';
-let offersCache = null;
 let reportCache = null;
 let lastHQ = null;
 let pollTimer = null;
@@ -93,7 +92,6 @@ function initNavigation() {
 function onPageEnter(page) {
   // PRO-Gate: gesperrte Seiten zeigen nur die Upgrade-Karte, kein Datenabruf.
   if (applyProGate(page)) return;
-  if (page === 'plans') loadOffers();
   if (page === 'compliance') loadReport();
   if (page === 'fleet') loadFleetHQ();
   if (lastStatus) render(lastStatus);
@@ -451,12 +449,6 @@ async function loadReport() {
   catch (err) { console.error('[report]', err); }
 }
 
-async function loadOffers() {
-  if (offersCache) return renderPlans();
-  try { offersCache = await api.getOffers(); renderPlans(); }
-  catch (err) { console.error('[offers]', err); }
-}
-
 // ── Fleet-HQ (server mode / device coupling / capacity) ──────────────────────
 function initFleetHQ() {
   $('#btn-capacity-calc')?.addEventListener('click', calcCapacity);
@@ -625,7 +617,6 @@ function initCommandPalette() {
     { id: 'nav-health', label: 'System Health öffnen', icon: '❤', run: () => goto('health') },
     { id: 'nav-autonomy', label: 'Autonomie-Cockpit öffnen', icon: '◎', run: () => goto('autonomy') },
     { id: 'nav-actions', label: 'Aktionen öffnen', icon: '⚡', run: () => goto('actions') },
-    { id: 'nav-plans', label: 'Pläne & Preise öffnen', icon: '◈', run: () => goto('plans') },
     { id: 'harden-b2c', label: 'One-Click-Härtung: Standard (B2C)', icon: '🔒', run: () => openHardenWizard('b2c_default') },
     { id: 'harden-b2b', label: 'One-Click-Härtung: Server (B2B)', icon: '🔒', run: () => openHardenWizard('b2b_server') },
     { id: 'self-heal', label: 'Self-Healing Tick ausführen', icon: '✚', run: () => privileged('Self-Healing Tick', () => api.postSelfHealingTick()) },
@@ -1017,26 +1008,6 @@ function renderReleases(data) {
   if (rp) rp.innerHTML = `<li class="list-item"><span>Releases gesamt</span><span class="font-mono">${release.release_count ?? 0}</span></li>
     <li class="list-item"><span>Profil</span><span class="font-mono">${esc(latest.profile || '—')}</span></li>
     <li class="list-item"><span>Reproduzierbarkeit</span>${badge(severityClass(release.reproducibility?.status), release.reproducibility?.status || '—')}</li>`;
-}
-
-function renderPlans() {
-  const data = offersCache; if (!data) return;
-  const wrap = $('#plans-grid'); if (!wrap) return;
-  const segIcon = (t) => /msp|tenant|fleet|enterprise|rechenzentr|regul/i.test(t) ? 'B2B' : 'B2C';
-  wrap.innerHTML = (data.offers || []).map(o => `
-    <div class="card plan-card">
-      <div class="card-body">
-        <div class="flex items-center justify-between mb-2">
-          <span class="badge badge-${segIcon(o.target_customer) === 'B2B' ? 'info' : 'success'}">${segIcon(o.target_customer)}</span>
-          <span class="text-xs text-muted">${esc(o.billing)}</span>
-        </div>
-        <div class="h3">${esc(o.name)}</div>
-        <div class="plan-price">${o.base_price_eur} € <span class="text-sm text-muted">/Monat</span></div>
-        <div class="text-sm text-muted mb-3">+ ${o.setup_fee_eur} € Setup · ${o.included_units} inkl. · ${o.extra_unit_price_eur} €/extra</div>
-        <div class="text-sm text-muted mb-2">${esc(o.target_customer)}</div>
-        <ul class="plan-features">${(o.use_cases || []).map(u => `<li>✓ ${esc(u)}</li>`).join('')}</ul>
-      </div>
-    </div>`).join('');
 }
 
 // ── small helpers ────────────────────────────────────────────────────────────
