@@ -146,7 +146,27 @@
     "support_title": "Support DOKTRIN-AI",
     "support_desc": "DOKTRIN-AI is free for noncommercial use — pay what you want. If the suite helps you, a voluntary donation is appreciated and funds continued development. Commercial & Fleet-HQ use is covered by a separate license.",
     "donate": "Donate via PayPal",
-    "donate_short": "Donate"
+    "donate_short": "Donate",
+    "upgrade_short": "PRO"
+  },
+  "pro": {
+    "title": "DOKTRIN-AI PRO",
+    "settings_title": "DOKTRIN-AI PRO",
+    "desc": "This feature is part of the PRO edition. Unlock all PRO features — pay what you want.",
+    "donate": "Donate & unlock PRO",
+    "after_donate": "After donating you automatically receive a license key by email. Paste it here:",
+    "key_placeholder": "Paste your license key…",
+    "activate": "Activate",
+    "enter_key": "Please paste a license key.",
+    "activated": "DOKTRIN-AI PRO activated. Thank you for your support!",
+    "invalid": "Invalid key.",
+    "active_title": "DOKTRIN-AI PRO is active",
+    "licensed_to": "Licensed to",
+    "thanks": "Thank you for your support!",
+    "deactivate": "Deactivate",
+    "deactivated": "PRO deactivated.",
+    "free_title": "Free edition",
+    "free_desc": "Upgrade to PRO — pay what you want. After donating you automatically receive a license key by email."
   },
   "harden": {
     "intro": "Choose a hardening profile. Every change is simulated first, snapshotted and is reversible (timed rollback).",

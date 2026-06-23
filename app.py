@@ -46,6 +46,7 @@ from modules.governance_manager import GovernanceManager
 from modules.gpu_guard import GPUGuard
 from modules.hardening_orchestrator import HardeningOrchestrator
 from modules.health_score import HealthScoreEngine
+from modules.license_manager import LicenseManager, PRO_FEATURES, PRO_DONATE_URL, PRO_PRICE
 from modules.health_validator import HealthValidator
 from modules.incident_orchestrator import IncidentOrchestrator
 from modules.install_doctor import InstallDoctor
@@ -156,6 +157,7 @@ executive_report = ExecutiveReport()
 subscription_manager = SubscriptionManager()
 enrollment_manager = EnrollmentManager(subscription_manager)
 capacity_planner = CapacityPlanner()
+license_manager = LicenseManager()
 SERVER_MODE = os.environ.get("DOKTRIN_SERVER_MODE", "0") == "1"
 control_plane = UbuntuControlPlane(
     engine=engine,
@@ -293,6 +295,22 @@ def require_server_mode():
     if not SERVER_MODE:
         return jsonify({"error": "Server-Modus ist deaktiviert (DOKTRIN_SERVER_MODE=1 erforderlich). Fail-closed."}), 503
     return None
+
+
+def require_pro(feature: str):
+    """Gate a PRO-only feature. Returns 402 with upgrade info if no valid PRO license."""
+    if license_manager.has_feature(feature):
+        return None
+    return jsonify({
+        "error": "pro_required",
+        "feature": feature,
+        "feature_label": PRO_FEATURES.get(feature, feature),
+        "message": "Dies ist eine DOKTRIN-AI PRO-Funktion. Mit einer Spende (pay what you want) "
+                   "schaltest du PRO frei – du erhältst automatisch einen Lizenzschlüssel per E-Mail.",
+        "edition": "free",
+        "donate_url": PRO_DONATE_URL,
+        "price": PRO_PRICE,
+    }), 402
 
 
 def dispatch_executor_request(op: str, *, action_id: str = "", payload: dict[str, object] | None = None) -> dict:
@@ -693,6 +711,9 @@ def api_oscal_export():
     local_error = require_local_request()
     if local_error is not None:
         return local_error
+    pro_error = require_pro("executive_report")
+    if pro_error is not None:
+        return pro_error
     profile = request.args.get("profile", "baseline")
     export = oscal_exporter.export(current_status(), profile_name=profile)
     digest = hashlib.sha256(json.dumps(export, sort_keys=True).encode("utf-8")).hexdigest()
@@ -1135,6 +1156,9 @@ def api_state_transition():
 
 @app.route("/api/chat", methods=["POST"])
 def api_chat():
+    pro_error = require_pro("assistant")
+    if pro_error is not None:
+        return pro_error
     data = request.json or {}
     user_message = data.get("message", "").strip()
 
@@ -1205,6 +1229,9 @@ def api_fleet_hq():
     local_error = require_local_request()
     if local_error is not None:
         return local_error
+    pro_error = require_pro("fleet_hq")
+    if pro_error is not None:
+        return pro_error
     return jsonify(
         {
             "server_mode": SERVER_MODE,
@@ -1238,6 +1265,9 @@ def api_fleet_subscription():
 
 @app.route("/api/fleet/subscription/trial", methods=["POST"])
 def api_fleet_trial():
+    pro_error = require_pro("fleet_hq")
+    if pro_error is not None:
+        return pro_error
     auth = authorize_operator("fleet_admin")
     if not hasattr(auth, "allowed"):
         return auth
@@ -1250,6 +1280,9 @@ def api_fleet_trial():
 
 @app.route("/api/fleet/subscription/activate", methods=["POST"])
 def api_fleet_activate():
+    pro_error = require_pro("fleet_hq")
+    if pro_error is not None:
+        return pro_error
     auth = authorize_operator("fleet_admin")
     if not hasattr(auth, "allowed"):
         return auth
@@ -1262,6 +1295,9 @@ def api_fleet_activate():
 
 @app.route("/api/fleet/coupling", methods=["POST"])
 def api_fleet_coupling():
+    pro_error = require_pro("fleet_hq")
+    if pro_error is not None:
+        return pro_error
     auth = authorize_operator("fleet_admin")
     if not hasattr(auth, "allowed"):
         return auth
@@ -1276,6 +1312,9 @@ def api_fleet_coupling():
 
 @app.route("/api/fleet/command", methods=["POST"])
 def api_fleet_command():
+    pro_error = require_pro("fleet_hq")
+    if pro_error is not None:
+        return pro_error
     auth = authorize_operator("fleet_admin")
     if not hasattr(auth, "allowed"):
         return auth
@@ -1291,12 +1330,42 @@ def api_fleet_command():
 
 @app.route("/api/fleet/device/revoke", methods=["POST"])
 def api_fleet_revoke():
+    pro_error = require_pro("fleet_hq")
+    if pro_error is not None:
+        return pro_error
     auth = authorize_operator("fleet_admin")
     if not hasattr(auth, "allowed"):
         return auth
     data = request.json or {}
     result = enrollment_manager.revoke_device(str(data.get("device_id", "")))
     return jsonify(result), (200 if result.get("success") else 404)
+
+
+# ── Free/PRO Lizenzierung (pay what you want) ──────────────────────────────────
+@app.route("/api/license", methods=["GET"])
+def api_license_get():
+    local_error = require_local_request()
+    if local_error is not None:
+        return local_error
+    return jsonify(license_manager.status())
+
+
+@app.route("/api/license", methods=["POST"])
+def api_license_activate():
+    local_error = require_local_request()
+    if local_error is not None:
+        return local_error
+    data = request.json or {}
+    result = license_manager.activate(str(data.get("license_key", "")))
+    return jsonify(result), (200 if result.get("success") else 400)
+
+
+@app.route("/api/license", methods=["DELETE"])
+def api_license_deactivate():
+    local_error = require_local_request()
+    if local_error is not None:
+        return local_error
+    return jsonify(license_manager.deactivate())
 
 
 # ── Netzfaehige Server-Routen (DOKTRIN_SERVER_MODE=1, token-/HMAC-authentifiziert) ──
@@ -1382,6 +1451,10 @@ def api_harden_one_click():
             return local_error
         return jsonify(hardening_orchestrator.simulate(profile))
 
+    # PRO-Funktion: One-Click-Haertung anwenden.
+    pro_error = require_pro("one_click_harden")
+    if pro_error is not None:
+        return pro_error
     # Anwenden laeuft durch den regulaeren, operator-gegateten Mutationspfad.
     auth = authorize_operator("apply")
     if not hasattr(auth, "allowed"):
@@ -1419,6 +1492,9 @@ def api_autonomy_get():
 
 @app.route("/api/autonomy", methods=["POST"])
 def api_autonomy_post():
+    pro_error = require_pro("autonomy")
+    if pro_error is not None:
+        return pro_error
     auth = authorize_operator("autonomy_admin")
     if not hasattr(auth, "allowed"):
         return auth
@@ -1469,6 +1545,9 @@ def api_compliance_report():
     local_error = require_local_request()
     if local_error is not None:
         return local_error
+    pro_error = require_pro("executive_report")
+    if pro_error is not None:
+        return pro_error
     return jsonify({"report": executive_report.summary(current_status(), autonomy_manager.status())})
 
 
@@ -1477,6 +1556,9 @@ def api_report_executive():
     local_error = require_local_request()
     if local_error is not None:
         return local_error
+    pro_error = require_pro("executive_report")
+    if pro_error is not None:
+        return pro_error
     html_doc = executive_report.render_html(current_status(), autonomy_manager.status())
     return Response(html_doc, mimetype="text/html")
 

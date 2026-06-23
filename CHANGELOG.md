@@ -6,6 +6,21 @@ versioning is [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added — Free / PRO tier ("pay what you want")
+- **Offline Ed25519 licensing** (`modules/licensing.py`): publisher signs keys with a
+  private key; the app ships the public key and verifies offline — no license server
+  needed at runtime. CLI: `python -m modules.licensing keygen|issue|verify`.
+- **Free vs PRO gating** (`modules/license_manager.py`): Free = full visibility +
+  manual control + monitoring; PRO = Autonomy cockpit, One-Click Hardening (apply),
+  Executive/Compliance reports & OSCAL export, AI Assistant, Fleet-HQ. PRO endpoints
+  return HTTP 402 with upgrade info when unlicensed. Routes: `GET/POST/DELETE /api/license`.
+- **Automatic key delivery** (`server/license_server.py`): PayPal IPN → verify → sign
+  Ed25519 key → email it to the donor. Idempotent, fail-safe (always 200 to PayPal).
+- **UI**: header FREE/PRO badge, PRO tags on nav, full-page PRO upgrade gate, in-modal
+  upgrade prompt on 402, and Settings → DOKTRIN-AI PRO key activation. Donation =
+  the "pay what you want" upgrade path.
+- Tests: `tests/test_licensing.py`. Adds `cryptography` dependency.
+
 ## [3.0.0] - 2026-06-23
 
 First public "pay what you want" release.

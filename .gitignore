@@ -15,6 +15,9 @@ storage/fleet_secret.key
 config/operator_tokens.json
 config/operator_tokens.*.json
 !config/operator_tokens.example.json
+# PRO licensing: signing key (private!) + activated-license runtime state
+config/license_signing_key.pem
+config/license.json
 
 # --- Python ---
 __pycache__/

@@ -49,12 +49,14 @@ export async function apiRequest(path, options = {}, { retry = DEFAULT_RETRY, ti
       const res = await fetchWithTimeout(path, { ...options, headers }, timeout);
       if (!res.ok) {
         let detail = `HTTP ${res.status}`;
+        let body = null;
         try {
-          const body = await res.json();
+          body = await res.json();
           detail = body.error || body.message || detail;
         } catch { /* non-JSON error body */ }
         const error = new Error(detail);
         error.status = res.status;
+        error.body = body;
         throw error;
       }
       if (res.status === 204) return null;
@@ -135,3 +137,10 @@ export function sendDeviceCommand(deviceId, actionId, parameters = {}) {
 export function revokeDevice(deviceId) {
   return apiRequest('/api/fleet/device/revoke', { method: 'POST', body: JSON.stringify({ device_id: deviceId }) });
 }
+
+// ── Free/PRO licensing (pay what you want) ───────────────────────────────────
+export function getLicense() { return apiRequest('/api/license'); }
+export function activateLicense(key) {
+  return apiRequest('/api/license', { method: 'POST', body: JSON.stringify({ license_key: key }) });
+}
+export function deactivateLicense() { return apiRequest('/api/license', { method: 'DELETE' }); }

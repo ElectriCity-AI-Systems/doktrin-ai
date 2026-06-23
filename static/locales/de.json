@@ -146,7 +146,27 @@
     "support_title": "DOKTRIN-AI unterstützen",
     "support_desc": "Für nicht-kommerzielle Nutzung ist DOKTRIN-AI kostenlos – „pay what you want“. Wenn dir die Suite hilft, freuen wir uns über eine freiwillige Spende. Sie finanziert die Weiterentwicklung. Kommerzielle & Fleet-HQ-Nutzung läuft über eine separate Lizenz.",
     "donate": "Spenden via PayPal",
-    "donate_short": "Spenden"
+    "donate_short": "Spenden",
+    "upgrade_short": "PRO"
+  },
+  "pro": {
+    "title": "DOKTRIN-AI PRO",
+    "settings_title": "DOKTRIN-AI PRO",
+    "desc": "Diese Funktion gehört zur PRO-Edition. Schalte alle PRO-Funktionen frei – pay what you want.",
+    "donate": "Spenden & PRO freischalten",
+    "after_donate": "Nach der Spende erhältst du automatisch per E-Mail einen Lizenzschlüssel. Hier einfügen:",
+    "key_placeholder": "Lizenzschlüssel einfügen…",
+    "activate": "Aktivieren",
+    "enter_key": "Bitte Lizenzschlüssel einfügen.",
+    "activated": "DOKTRIN-AI PRO aktiviert. Danke für deine Unterstützung!",
+    "invalid": "Schlüssel ungültig.",
+    "active_title": "DOKTRIN-AI PRO ist aktiv",
+    "licensed_to": "Lizenziert für",
+    "thanks": "Danke für deine Unterstützung!",
+    "deactivate": "Deaktivieren",
+    "deactivated": "PRO deaktiviert.",
+    "free_title": "Free-Edition",
+    "free_desc": "Auf PRO upgraden – pay what you want. Nach der Spende erhältst du automatisch einen Lizenzschlüssel per E-Mail."
   },
   "harden": {
     "intro": "Wählen Sie ein Härtungsprofil. Jede Änderung wird zuerst simuliert, per Snapshot gesichert und ist reversibel (Timed-Rollback).",

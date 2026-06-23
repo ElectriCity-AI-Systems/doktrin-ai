@@ -85,6 +85,25 @@ Optional, OFF by default behind `DOKTRIN_SERVER_MODE=1`. Turns the app into a ce
 - `modules/capacity_planner.py` — deterministic server sizing (CPU/RAM/bandwidth-bound) + per-plan customer counts; tunable coefficients.
 - Routes: local/operator-gated `GET /api/fleet/hq|capacity`, `POST /api/fleet/subscription/{trial,activate}|coupling|command|device/revoke`; network/server-mode `GET /api/fleet/agent/install`, `POST /api/fleet/{enroll,heartbeat,command/ack}` (return 503 when server mode off). UI: Fleet tab → Fleet-HQ. Tests: `tests/test_fleet_server.py`.
 
+### Free / PRO licensing ("pay what you want")
+A monetization tier layered on top of the open code (does not touch the doctrine
+safety gate):
+- `modules/licensing.py` — offline **Ed25519** license keys (`<payload_b64>.<sig_b64>`,
+  payload `{name,email,edition,issued}`). App ships the public key (`PUBLIC_KEY_B64`)
+  and verifies offline; publisher holds `config/license_signing_key.pem` (gitignored).
+  CLI: `python -m modules.licensing keygen|issue|verify`.
+- `modules/license_manager.py` — Free/PRO state in `config/license.json` (gitignored),
+  `is_pro()`, `has_feature()`, and the `PRO_FEATURES` set. Routes `GET/POST/DELETE /api/license`.
+- `app.py` `require_pro(feature)` — gates PRO endpoints (one-click harden *apply*,
+  autonomy POST, executive/compliance/OSCAL, chat/assistant, Fleet-HQ) with **HTTP 402**
+  + upgrade payload. Free stays useful: monitoring + manual control + simulate.
+- `server/license_server.py` — PayPal IPN → verify → sign → email the key (automatic
+  delivery; idempotent; always 200 to PayPal). Deploy: `server/README.md`.
+- Frontend: header FREE/PRO badge, nav PRO tags, full-page `applyProGate`, 402→`showUpgrade`
+  modal, Settings activation panel. Donation is the upgrade path. Tests: `tests/test_licensing.py`.
+  Note: the code is public (PolyForm-NC), so the gate is honor-based by nature — keep it
+  a clean upsell, not a hard DRM claim.
+
 ### Persistence
 SQLite DBs and JSONL append logs in `storage/` (`evidence.db`, `provenance.db`, `telemetry.db`, `*.jsonl`) with schemas in `storage/*.sql`. `audit_log.jsonl` and `fleet_registry.json` are at repo root. `config/` holds JSON/YAML policy files; `governance/` holds the mandatory-artifact JSON records; `exports/` holds generated SBOM/OSCAL/attestation/release output; `.snapshots/` holds before-state captures (e.g. sshd_config).
 

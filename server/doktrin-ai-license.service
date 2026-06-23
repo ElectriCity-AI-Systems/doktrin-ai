@@ -1,0 +1,23 @@
+[Unit]
+Description=DOKTRIN-AI PRO license delivery (PayPal IPN)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust paths/user for your deployment.
+WorkingDirectory=/srv/doktrin/doktrin_os_tool/server
+EnvironmentFile=/srv/doktrin/license.env
+ExecStart=/srv/doktrin/.venv/bin/gunicorn -w 2 -b 0.0.0.0:8000 "license_server:create_app()"
+Restart=on-failure
+RestartSec=3
+User=doktrin
+Group=doktrin
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/doktrin-ai
+
+[Install]
+WantedBy=multi-user.target

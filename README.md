@@ -43,6 +43,27 @@ DOKTRIN-AI is **dual-licensed** — see [`LICENSING.md`](LICENSING.md), [`LICENS
 and funds development — **[❤ Donate via PayPal](https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L)**.
 Commercial/Fleet-HQ licensing: **pierrestephan57@gmail.com**.
 
+### Free vs PRO (in-app tier)
+
+The app ships a **Free** edition and a **PRO** upgrade unlocked via the
+pay-what-you-want donation. After donating you automatically receive a license
+key by email (see `server/`), then paste it in **Settings → DOKTRIN-AI PRO**.
+
+| Free | PRO (upgrade) |
+| --- | --- |
+| Overview, Security & Threat view, System Health, manual Actions (+simulate), Sentinel status, Trust, Releases, capacity calculator | Autonomy cockpit (auto-defense), One-Click Hardening (apply), Executive/Compliance reports + OSCAL export, AI Assistant, Fleet-HQ |
+
+Licensing is **offline Ed25519** (`modules/licensing.py`): the app ships the public
+key and verifies keys locally — no license server needed at runtime. Publisher side:
+
+```bash
+python -m modules.licensing keygen                                  # one-time keypair
+python -m modules.licensing issue --name "Jane" --email jane@x.com  # mint a PRO key
+```
+
+Automatic delivery on each PayPal donation is handled by `server/license_server.py`
+(PayPal IPN → sign → email). See [`server/README.md`](server/README.md).
+
 ---
 
 DOKTRIN-AI ist eine doctrine-governed, telemetry-native, evidence-driven Ubuntu Control Plane. Die bestehende Flask-/Doctrine-/Policy-/Rollback-Architektur bleibt erhalten; erweitert wurden eine Unified Telemetry Plane, Runtime-Security-Adapter, ein lokaler Evidence Graph, GPU-Awareness, Fleet-Intelligence, eine erklaerbare Predictive-Risk-Schicht, eine verifizierbare Trust-Fabric mit Supply-Chain-Attestation, eine explizite Doctrine-Brain-Schicht und jetzt eine release-grade Distributionsebene mit Hygiene-, Reproducibility-, Install-Doctor- und Attestation-Pfaden. Die Doktrin ist damit nicht nur Regelwerk, sondern das zentrale Gehirn der Suite fuer Priorisierung, Konfliktaufloesung, Release-Haertung und defensive Zustandsfuehrung.

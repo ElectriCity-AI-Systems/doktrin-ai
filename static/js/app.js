@@ -47,6 +47,7 @@ function init() {
   initTabs($('#health-tabs'));
   onReady(() => {
     applyTranslations();
+    loadLicense();
     poll();
     pollTimer = setInterval(poll, POLL_INTERVAL_MS);
     document.addEventListener('visibilitychange', () => {
@@ -90,6 +91,8 @@ function initNavigation() {
 }
 
 function onPageEnter(page) {
+  // PRO-Gate: gesperrte Seiten zeigen nur die Upgrade-Karte, kein Datenabruf.
+  if (applyProGate(page)) return;
   if (page === 'plans') loadOffers();
   if (page === 'compliance') loadReport();
   if (page === 'fleet') loadFleetHQ();
@@ -127,12 +130,186 @@ async function privileged(label, fn) {
     poll();
     return res;
   } catch (err) {
+    if (err.status === 402) { showUpgrade(err.body); return null; }
     if (err.status === 401 || err.status === 503 || err.status === 403) {
       const ok = await ensureToken();
       if (ok) return privileged(label, fn);
     }
     toast(`${label}: ${err.message}`, 'danger', 6000);
     return null;
+  }
+}
+
+// ── Free/PRO licensing (pay what you want) ────────────────────────────────────
+let lastLicense = null;
+const PRO_PAGE_FEATURE = { autonomy: 'autonomy', assistant: 'assistant', fleet: 'fleet_hq', compliance: 'executive_report' };
+
+function isPro() { return !!(lastLicense && lastLicense.pro); }
+
+async function loadLicense() {
+  try { lastLicense = await api.getLicense(); }
+  catch { lastLicense = { edition: 'free', pro: false, donate_url: DONATE_URL }; }
+  applyLicenseUI();
+  return lastLicense;
+}
+
+function applyLicenseUI() {
+  const pro = isPro();
+  // header edition badge
+  const badge = $('#header-edition');
+  if (badge) {
+    badge.textContent = pro ? 'PRO' : 'FREE';
+    badge.classList.toggle('is-pro', pro);
+    badge.classList.toggle('is-free', !pro);
+    badge.title = pro ? (lastLicense.holder ? `PRO · ${lastLicense.holder}` : 'DOKTRIN-AI PRO') : 'Free-Edition · auf PRO upgraden';
+  }
+  // header donate/upgrade label
+  const hd = $('.header-donate span');
+  if (hd) hd.textContent = pro ? (t('plans.donate_short') || 'Spenden') : (t('plans.upgrade_short') || 'PRO');
+  // mark PRO nav items
+  $$('.nav-item[data-page]').forEach(n => {
+    const feat = PRO_PAGE_FEATURE[n.dataset.page];
+    if (!feat) return;
+    n.classList.toggle('nav-pro-locked', !pro);
+    let tag = n.querySelector('.nav-pro-tag');
+    if (!pro && !tag) {
+      tag = document.createElement('span');
+      tag.className = 'nav-pro-tag';
+      tag.textContent = 'PRO';
+      n.appendChild(tag);
+    } else if (pro && tag) {
+      tag.remove();
+    }
+  });
+  // re-apply gate to the current page
+  applyProGate(currentPage);
+  // refresh settings panel if present
+  renderLicenseSettings();
+}
+
+function upgradeCardHTML(label) {
+  const url = (lastLicense && lastLicense.donate_url) || DONATE_URL;
+  const price = (lastLicense && lastLicense.price) || 'Pay what you want';
+  return `
+    <div class="pro-upsell">
+      <div class="pro-upsell__crown">🛡 PRO</div>
+      <h2>${esc(label || (t('pro.title') || 'DOKTRIN-AI PRO'))}</h2>
+      <p class="text-muted">${esc(t('pro.desc') || 'Diese Funktion gehört zur PRO-Edition. Schalte alle PRO-Funktionen frei – pay what you want.')}</p>
+      <p class="pro-price">${esc(price)}</p>
+      <a class="btn btn-donate pro-upsell__donate" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">❤</span> ${esc(t('pro.donate') || 'Spenden & PRO freischalten')}
+      </a>
+      <div class="pro-activate">
+        <p class="text-muted small">${esc(t('pro.after_donate') || 'Nach der Spende erhältst du automatisch per E-Mail einen Lizenzschlüssel. Hier einfügen:')}</p>
+        <div class="pro-activate__row">
+          <input type="text" class="form-input pro-key-input" placeholder="${esc(t('pro.key_placeholder') || 'Lizenzschlüssel einfügen…')}" autocomplete="off"/>
+          <button class="btn btn-primary pro-key-activate">${esc(t('pro.activate') || 'Aktivieren')}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function wireUpgrade(container) {
+  const btn = container.querySelector('.pro-key-activate');
+  const inp = container.querySelector('.pro-key-input');
+  btn?.addEventListener('click', () => activateKey(inp?.value || ''));
+  inp?.addEventListener('keydown', (e) => { if (e.key === 'Enter') activateKey(inp.value); });
+}
+
+async function activateKey(key) {
+  key = (key || '').trim();
+  if (!key) { toast(t('pro.enter_key') || 'Bitte Lizenzschlüssel einfügen.', 'warning'); return false; }
+  try {
+    const res = await api.activateLicense(key);
+    if (res && res.success) {
+      lastLicense = res;
+      toast(t('pro.activated') || 'DOKTRIN-AI PRO aktiviert. Danke für deine Unterstützung!', 'success', 6000);
+      applyLicenseUI();
+      if (lastStatus) render(lastStatus);
+      onPageEnter(currentPage);
+      return true;
+    }
+    toast((res && res.message) || (t('pro.invalid') || 'Schlüssel ungültig.'), 'danger', 6000);
+  } catch (err) {
+    toast(`${t('pro.activate') || 'Aktivieren'}: ${err.message}`, 'danger', 6000);
+  }
+  return false;
+}
+
+function applyProGate(page) {
+  const sec = document.getElementById('page-' + page);
+  if (!sec) return false;
+  sec.querySelector(':scope > .pro-gate')?.remove();
+  const feat = PRO_PAGE_FEATURE[page];
+  if (!feat || isPro()) { sec.classList.remove('pro-locked'); return false; }
+  sec.classList.add('pro-locked');
+  const gate = document.createElement('div');
+  gate.className = 'pro-gate';
+  gate.innerHTML = upgradeCardHTML(PRO_FEATURE_LABELS[feat]);
+  sec.prepend(gate);
+  wireUpgrade(gate);
+  return true;
+}
+
+const PRO_FEATURE_LABELS = {
+  autonomy: 'Autonomie-Cockpit — PRO',
+  assistant: 'KI-Assistent — PRO',
+  fleet_hq: 'Fleet-HQ — PRO',
+  one_click_harden: 'One-Click-Härtung — PRO',
+  executive_report: 'Executive- & Compliance-Reports — PRO',
+};
+
+// Show an upgrade modal when a PRO action returns 402.
+function showUpgrade(info) {
+  const label = (info && (info.feature_label || PRO_FEATURE_LABELS[info.feature])) || (t('pro.title') || 'DOKTRIN-AI PRO');
+  if (info && info.donate_url) lastLicense = { ...(lastLicense || {}), donate_url: info.donate_url, price: info.price };
+  const m = modal({
+    title: t('pro.title') || 'DOKTRIN-AI PRO',
+    body: upgradeCardHTML(label),
+    buttons: [{ label: t('common.close') || 'Schließen', variant: 'secondary', onClick: (c) => (typeof c === 'function' ? c() : closeModal()) }],
+  });
+  const body = document.querySelector('#doktrin-modal .modal-body');
+  if (body) wireUpgrade(body);
+  return m;
+}
+
+function renderLicenseSettings() {
+  const host = $('#settings-license');
+  if (!host) return;
+  const pro = isPro();
+  const url = (lastLicense && lastLicense.donate_url) || DONATE_URL;
+  const price = (lastLicense && lastLicense.price) || 'Pay what you want';
+  if (pro) {
+    const who = (lastLicense && (lastLicense.holder || lastLicense.email)) || '';
+    host.innerHTML = `
+      <div class="pro-status pro-status--active">
+        <span class="pro-badge is-pro">PRO</span>
+        <div>
+          <div class="pro-status__title">${esc(t('pro.active_title') || 'DOKTRIN-AI PRO ist aktiv')}</div>
+          <div class="text-muted small">${esc(who ? (t('pro.licensed_to') || 'Lizenziert für') + ' ' + who : (t('pro.thanks') || 'Danke für deine Unterstützung!'))}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm pro-deactivate">${esc(t('pro.deactivate') || 'Deaktivieren')}</button>
+      </div>`;
+    host.querySelector('.pro-deactivate')?.addEventListener('click', async () => {
+      try { lastLicense = await api.deactivateLicense(); applyLicenseUI(); toast(t('pro.deactivated') || 'PRO deaktiviert.', 'info'); }
+      catch (e) { toast(e.message, 'danger'); }
+    });
+  } else {
+    host.innerHTML = `
+      <div class="pro-status pro-status--free">
+        <span class="pro-badge is-free">FREE</span>
+        <div class="flex-1">
+          <div class="pro-status__title">${esc(t('pro.free_title') || 'Free-Edition')}</div>
+          <div class="text-muted small">${esc(t('pro.free_desc') || 'Auf PRO upgraden – pay what you want. Nach der Spende erhältst du automatisch einen Lizenzschlüssel per E-Mail.')}</div>
+        </div>
+        <span class="pro-price">${esc(price)}</span>
+      </div>
+      <a class="btn btn-donate mt-2" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">❤</span> ${esc(t('pro.donate') || 'Spenden & PRO freischalten')}</a>
+      <div class="pro-activate__row mt-2">
+        <input type="text" class="form-input pro-key-input" placeholder="${esc(t('pro.key_placeholder') || 'Lizenzschlüssel einfügen…')}" autocomplete="off"/>
+        <button class="btn btn-primary pro-key-activate">${esc(t('pro.activate') || 'Aktivieren')}</button>
+      </div>`;
+    wireUpgrade(host);
   }
 }
 
@@ -212,6 +389,7 @@ async function openHardenWizard(profile) {
           toast(res.message || 'Härtung verarbeitet.', res.success ? 'success' : 'warning', 6000);
           poll();
         } catch (err) {
+          if (err.status === 402) { ctrl.close?.(); showUpgrade(err.body); return; }
           ctrl.setBody(`<div class="alert alert-danger">${esc(err.message)}</div>`);
           ctrl.setFooter([{ label: t('common.close') || 'Schließen', variant: 'secondary' }]);
         }
@@ -260,8 +438,12 @@ function initReleases() {
 
 // ── compliance ───────────────────────────────────────────────────────────────
 function initCompliance() {
-  $('#btn-export-oscal')?.addEventListener('click', () => window.open(api.oscalExportUrl, '_blank'));
-  $('#btn-export-pdf')?.addEventListener('click', () => window.open(api.executiveReportUrl, '_blank'));
+  const proOpen = (url, feature) => () => {
+    if (!isPro()) { showUpgrade({ feature, feature_label: PRO_FEATURE_LABELS[feature] }); return; }
+    window.open(url, '_blank');
+  };
+  $('#btn-export-oscal')?.addEventListener('click', proOpen(api.oscalExportUrl, 'executive_report'));
+  $('#btn-export-pdf')?.addEventListener('click', proOpen(api.executiveReportUrl, 'executive_report'));
 }
 
 async function loadReport() {
@@ -447,7 +629,7 @@ function initCommandPalette() {
     { id: 'harden-b2c', label: 'One-Click-Härtung: Standard (B2C)', icon: '🔒', run: () => openHardenWizard('b2c_default') },
     { id: 'harden-b2b', label: 'One-Click-Härtung: Server (B2B)', icon: '🔒', run: () => openHardenWizard('b2b_server') },
     { id: 'self-heal', label: 'Self-Healing Tick ausführen', icon: '✚', run: () => privileged('Self-Healing Tick', () => api.postSelfHealingTick()) },
-    { id: 'report', label: 'Executive Report (PDF) öffnen', icon: '📄', run: () => window.open(api.executiveReportUrl, '_blank') },
+    { id: 'report', label: 'Executive Report (PDF) öffnen', icon: '📄', run: () => { if (!isPro()) { showUpgrade({ feature: 'executive_report', feature_label: PRO_FEATURE_LABELS.executive_report }); } else window.open(api.executiveReportUrl, '_blank'); } },
     { id: 'theme', label: 'Theme wechseln', icon: '◐', run: () => $('#theme-toggle')?.click() },
     { id: 'donate', label: 'DOKTRIN-AI unterstützen (Spenden via PayPal)', icon: '❤', run: () => window.open(DONATE_URL, '_blank', 'noopener') },
   ];
