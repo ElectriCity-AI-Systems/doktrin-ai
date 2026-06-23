@@ -6,7 +6,7 @@
 [![License: PolyForm-NC-1.0.0](https://img.shields.io/badge/license-PolyForm--NC--1.0.0-blue.svg)](LICENSE)
 [![Commercial license](https://img.shields.io/badge/commercial-Doktrin%20AI%20License-orange.svg)](LICENSING.md)
 [![CI](https://github.com/<your-org>/doktrin-ai/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
-[![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](.github/FUNDING.yml)
+[![Donate](https://img.shields.io/badge/Donate-PayPal-0070ba.svg)](https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L)
 
 DOKTRIN-AI protects the host it runs on and keeps it healthy — autonomously, but
 fail-closed and under operator control. It never accepts free-form commands;
@@ -39,8 +39,9 @@ DOKTRIN-AI is **dual-licensed** — see [`LICENSING.md`](LICENSING.md), [`LICENS
 | Fleet-HQ central management of multiple devices (B2B) | ❌ | **Fleet-HQ paid tier** |
 | Reuse of doctrine text, safety model, architecture, or brand | ❌ | All Rights Reserved — written permission |
 
-"Pay what you want": noncommercial use is free; voluntary support via Sponsors
-is appreciated. Commercial/Fleet-HQ licensing: **pierrestephan57@gmail.com**.
+"Pay what you want": noncommercial use is free; voluntary support is appreciated
+and funds development — **[❤ Donate via PayPal](https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L)**.
+Commercial/Fleet-HQ licensing: **pierrestephan57@gmail.com**.
 
 ---
 

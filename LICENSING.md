@@ -28,9 +28,9 @@ and redistribute it for those purposes, provided you keep the `LICENSE` and
 `NOTICE` files with it. See `LICENSE` for the binding terms.
 
 "Pay what you want": there is no fee for noncommercial use. If DOKTRIN-AI is
-useful to you, voluntary support via GitHub Sponsors / the funding links is
-genuinely appreciated and funds continued development — but it is never required
-for noncommercial use.
+useful to you, voluntary support is genuinely appreciated and funds continued
+development — **[❤ Donate via PayPal](https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L)**
+— but it is never required for noncommercial use.
 
 ## 2. Proprietary core — All Rights Reserved
 

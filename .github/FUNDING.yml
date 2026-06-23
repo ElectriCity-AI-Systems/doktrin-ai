@@ -9,5 +9,5 @@ github: # your-github-username        # enables GitHub Sponsors button
 # open_collective: doktrin-ai
 # polar: yourname
 custom:
-  - "https://github.com/sponsors/your-github-username"
-  # - "https://www.paypal.me/yourname"
+  - "https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L"
+  # - "https://github.com/sponsors/your-github-username"

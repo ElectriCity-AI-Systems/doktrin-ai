@@ -159,6 +159,28 @@ textarea:focus-visible, .nav-item:focus-visible, [tabindex]:focus-visible {
   .cmd-kbd { display: none; }
 }
 
+/* ── support / donate card (Plans page) ──────────────────────────────────── */
+.support-card {
+  margin-top: var(--space-4, 16px);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--space-4, 16px); flex-wrap: wrap;
+  border: 1px solid var(--primary-dim);
+}
+.support-card__body { flex: 1 1 320px; min-width: 0; }
+.support-card__body h2 { margin: 0 0 .25rem; font-size: 1.1rem; }
+.support-card__body p { margin: 0; max-width: 60ch; }
+.btn-donate {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.25rem; border-radius: 999px;
+  font-weight: 600; white-space: nowrap; text-decoration: none;
+  color: #fff; background: #0070ba; /* PayPal blue */
+  border: 1px solid #003087;
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+.btn-donate:hover { background: #005a9c; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,112,186,.35); }
+.btn-donate:active { transform: translateY(0); }
+.btn-donate span[aria-hidden] { color: #ff5a8a; }
+
 /* ── reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

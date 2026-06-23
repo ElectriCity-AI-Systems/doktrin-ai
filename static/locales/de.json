@@ -142,7 +142,10 @@
   },
   "plans": {
     "title": "Pläne & Preise",
-    "subtitle": "Vom Einzelplatz bis zur souveränen Fleet-Control-Plane."
+    "subtitle": "Vom Einzelplatz bis zur souveränen Fleet-Control-Plane.",
+    "support_title": "DOKTRIN-AI unterstützen",
+    "support_desc": "Für nicht-kommerzielle Nutzung ist DOKTRIN-AI kostenlos – „pay what you want“. Wenn dir die Suite hilft, freuen wir uns über eine freiwillige Spende. Sie finanziert die Weiterentwicklung. Kommerzielle & Fleet-HQ-Nutzung läuft über eine separate Lizenz.",
+    "donate": "Spenden via PayPal"
   },
   "harden": {
     "intro": "Wählen Sie ein Härtungsprofil. Jede Änderung wird zuerst simuliert, per Snapshot gesichert und ist reversibel (Timed-Rollback).",
