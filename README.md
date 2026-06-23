@@ -8,12 +8,36 @@
 [![CI](https://github.com/<your-org>/doktrin-ai/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-0070ba.svg)](https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L)
 
-DOKTRIN-AI protects the host it runs on and keeps it healthy — autonomously, but
-fail-closed and under operator control. It never accepts free-form commands;
-every change is simulated, snapshotted, applied through an allowlist, validated,
-and time-rollback-protected. An always-on Sentinel learns a behavioral baseline
-and detects attacks (brute-force, credential compromise, backdoor ports, C2/exfil,
-persistence, miners). Optional Fleet-HQ mode steers many devices from a central HQ.
+> ### 🛡️ Der autonome Cyber-Wächter für Linux, der niemals schläft — aber niemals blind zuschlägt.
+>
+> DOKTRIN-AI schützt den Host, auf dem es läuft, **vollautomatisch und rund um die Uhr** —
+> und behält ihn gleichzeitig kerngesund. Eine erklärbare **System-Doktrin** steuert jede
+> Entscheidung: *erkennen → bewerten → eskalieren → heilen* — immer **fail-closed**, immer
+> mit Snapshot und **Timed-Rollback**. Kein Cloud-Zwang. Keine freie Kommandoeingabe.
+> Keine Blackbox. **Du behältst die Kontrolle, die KI übernimmt die Arbeit.**
+
+DOKTRIN-AI ist keine weitere Alarm-Schleuder, die dich mit Warnungen überflutet und das
+Aufräumen dir überlässt. Es **handelt** — selbstständig, nachvollziehbar und jederzeit
+zurücknehmbar. Ein dauerhaft laufender **Sentinel** lernt das Normalverhalten deines
+Systems und erkennt Angriffe als Abweichung davon: Brute-Force, Credential-Diebstahl,
+Backdoor-Ports, C2/Exfiltration, Persistenz-Tricks, versteckte Miner. Erkannt, bewertet,
+eingedämmt — bevor Schaden entsteht.
+
+### ✨ Warum DOKTRIN-AI begeistert
+
+- 🤖 **Autonom & sicher zugleich** — verteidigt und optimiert selbstständig, aber **jede**
+  Mutation läuft durch ein Doktrin-Gate, eine Allowlist und einen Timed-Rollback. Autonomie *ohne* Kontrollverlust.
+- 🧠 **Selbstlernender Sentinel** — baut ein erklärbares Normalprofil deines Hosts und schlägt nur bei echten Abweichungen an. Weniger Fehlalarme, mehr echte Treffer.
+- ↩️ **Alles ist reversibel** — *simulieren → Snapshot → anwenden → validieren → (getaktet) zurückrollen*. Eine Härtung, die schiefgeht? Macht sich von selbst rückgängig.
+- 🔒 **Fail-closed by design** — im Zweifel passiert **nichts** Riskantes. Start immer in `observe_only`, keine freie Shell, kein Fernzugriff ohne Einwilligung.
+- 📈 **Erklärbarer Health-Score (0–100)** — CPU, RAM, Disk, Patches, Reboots, Risiko — mit Vorhersagen *bevor* etwas kippt. Ein Blick, und du weißt Bescheid.
+- ⚡ **One-Click-Härtung** — vorgefertigte Profile (Desktop, Server, Docker-Host, GPU-Node) härten dein System mit einem Klick — sicher, simuliert, umkehrbar.
+- 🏢 **Vom Einzelplatz zur Flotte** — optionales **Fleet-HQ** steuert tausende Geräte zentral, fail-closed, einwilligungsbasiert. B2C *und* B2B aus einer Plattform.
+- 🧾 **Audit-ready out of the box** — SBOM/AIBOM, OSCAL-Export, Provenance, Attestation, Executive-PDF-Reports. Compliance-Nachweise auf Knopfdruck.
+- 🌍 **Local-first & souverän** — läuft komplett lokal, dependency-arm, ohne dich an eine Cloud zu ketten. Deine Daten bleiben deine Daten.
+- 💛 **Pay what you want** — voll nutzbar als **Free**-Edition; **PRO** schaltest du per freiwilliger Spende frei. Faire Software für faire Menschen.
+
+> *„Schützen. Steuern. Selbst heilen."* — DOKTRIN-AI macht aus deinem Linux-System einen Host, der sich selbst verteidigt.
 
 ## Quick start
 
@@ -157,13 +181,13 @@ Produktion: hinter TLS/Reverse-Proxy betreiben (idealerweise mTLS); `DOKTRIN_FLE
 
 ## Konfiguration
 
-- Basisrichtlinien: [config/policies.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/policies.json)
-- Netzwerk/Services/SSH/Updates: [config/network_baseline.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/network_baseline.json), [config/service_allowlist.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/service_allowlist.json), [config/ssh_policy.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/ssh_policy.json), [config/update_policy.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/update_policy.json)
-- Telemetry/Runtime/GPU/Fleet/Landscape: [config/otel.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/otel.yaml), [config/runtime_sources.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/runtime_sources.yaml), [config/gpu_policy.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/gpu_policy.yaml), [config/fleet_policy.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/fleet_policy.yaml), [config/landscape_bridge.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/landscape_bridge.yaml)
-- Produktionshärtung: [config/observation_policy.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/observation_policy.json), [config/executor_socket.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/executor_socket.json)
-- Trust/Supply Chain/Compliance: [config/trust_policy.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/trust_policy.yaml), [config/trusted_identities.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/trusted_identities.yaml), [config/sigstore.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/sigstore.yaml), [config/sbom_policy.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/sbom_policy.yaml), [config/advisory_sources.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/advisory_sources.yaml), [config/release_gate.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/release_gate.yaml), [config/control_profiles/baseline.json](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/control_profiles/baseline.json)
-- Distribution/Release-Hygiene: [config/release_profiles.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/release_profiles.yaml), [config/sanitizer_rules.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/sanitizer_rules.yaml), [config/secret_guard.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/secret_guard.yaml), [config/reproducibility.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/reproducibility.yaml), [config/templates/env.example](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/templates/env.example)
-- Doctrine Brain: [config/doctrine_brain.yaml](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/config/doctrine_brain.yaml)
+- Basisrichtlinien: [config/policies.json](config/policies.json)
+- Netzwerk/Services/SSH/Updates: [config/network_baseline.json](config/network_baseline.json), [config/service_allowlist.json](config/service_allowlist.json), [config/ssh_policy.json](config/ssh_policy.json), [config/update_policy.json](config/update_policy.json)
+- Telemetry/Runtime/GPU/Fleet/Landscape: [config/otel.yaml](config/otel.yaml), [config/runtime_sources.yaml](config/runtime_sources.yaml), [config/gpu_policy.yaml](config/gpu_policy.yaml), [config/fleet_policy.yaml](config/fleet_policy.yaml), [config/landscape_bridge.yaml](config/landscape_bridge.yaml)
+- Produktionshärtung: [config/observation_policy.json](config/observation_policy.json), [config/executor_socket.json](config/executor_socket.json)
+- Trust/Supply Chain/Compliance: [config/trust_policy.yaml](config/trust_policy.yaml), [config/trusted_identities.yaml](config/trusted_identities.yaml), [config/sigstore.yaml](config/sigstore.yaml), [config/sbom_policy.yaml](config/sbom_policy.yaml), [config/advisory_sources.yaml](config/advisory_sources.yaml), [config/release_gate.yaml](config/release_gate.yaml), [config/control_profiles/baseline.json](config/control_profiles/baseline.json)
+- Distribution/Release-Hygiene: [config/release_profiles.yaml](config/release_profiles.yaml), [config/sanitizer_rules.yaml](config/sanitizer_rules.yaml), [config/secret_guard.yaml](config/secret_guard.yaml), [config/reproducibility.yaml](config/reproducibility.yaml), [config/templates/env.example](config/templates/env.example)
+- Doctrine Brain: [config/doctrine_brain.yaml](config/doctrine_brain.yaml)
 - Sentinel/Baseline: [config/sentinel.json](config/sentinel.json) (Schwellen, Persistenz-Watch, Lernrate, Daemon-Taktung; `auto_block_sources` default false)
 
 ## Tests
@@ -194,35 +218,35 @@ Aktivierung der autonomen Abwehr: [docs/autonomous-sentinel.md](docs/autonomous-
 
 ## Betrieb
 
-- systemd: [deploy/systemd/doktrin-ai-web.service](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/deploy/systemd/doktrin-ai-web.service), [deploy/systemd/doktrin-ai-executor.service](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/deploy/systemd/doktrin-ai-executor.service), [deploy/systemd/doktrin-ai-sentinel.service](deploy/systemd/doktrin-ai-sentinel.service)
-- sudoers-Minimum: [deploy/sudoers/doktrin-ai-minimal](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/deploy/sudoers/doktrin-ai-minimal)
+- systemd: [deploy/systemd/doktrin-ai-web.service](deploy/systemd/doktrin-ai-web.service), [deploy/systemd/doktrin-ai-executor.service](deploy/systemd/doktrin-ai-executor.service), [deploy/systemd/doktrin-ai-sentinel.service](deploy/systemd/doktrin-ai-sentinel.service)
+- sudoers-Minimum: [deploy/sudoers/doktrin-ai-minimal](deploy/sudoers/doktrin-ai-minimal)
 
 ## Weiterfuehrende Doku
 
-- [docs/architecture.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/architecture.md)
-- [docs/policies.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/policies.md)
-- [docs/operator-runbook.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/operator-runbook.md)
-- [docs/evidence-graph.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/evidence-graph.md)
-- [docs/runtime-security.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/runtime-security.md)
-- [docs/gpu-awareness.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/gpu-awareness.md)
-- [docs/fleet-intelligence.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/fleet-intelligence.md)
-- [docs/otel-integration.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/otel-integration.md)
-- [docs/trust-fabric.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/trust-fabric.md)
-- [docs/provenance-model.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/provenance-model.md)
-- [docs/sbom-aibom.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/sbom-aibom.md)
-- [docs/advisory-decisioning.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/advisory-decisioning.md)
-- [docs/oscal-export.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/oscal-export.md)
-- [docs/release-gates.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/release-gates.md)
-- [docs/release-hygiene.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/release-hygiene.md)
-- [docs/secret-hygiene.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/secret-hygiene.md)
-- [docs/reproducible-builds.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/reproducible-builds.md)
-- [docs/release-attestations.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/release-attestations.md)
-- [docs/install-doctor.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/install-doctor.md)
-- [docs/install-upgrade-rollback.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/install-upgrade-rollback.md)
-- [docs/config-sealing.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/config-sealing.md)
-- [docs/release-profiles.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/release-profiles.md)
-- [docs/policy-packages.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/policy-packages.md)
-- [docs/doctrine-brain.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/doctrine-brain.md)
+- [docs/architecture.md](docs/architecture.md)
+- [docs/policies.md](docs/policies.md)
+- [docs/operator-runbook.md](docs/operator-runbook.md)
+- [docs/evidence-graph.md](docs/evidence-graph.md)
+- [docs/runtime-security.md](docs/runtime-security.md)
+- [docs/gpu-awareness.md](docs/gpu-awareness.md)
+- [docs/fleet-intelligence.md](docs/fleet-intelligence.md)
+- [docs/otel-integration.md](docs/otel-integration.md)
+- [docs/trust-fabric.md](docs/trust-fabric.md)
+- [docs/provenance-model.md](docs/provenance-model.md)
+- [docs/sbom-aibom.md](docs/sbom-aibom.md)
+- [docs/advisory-decisioning.md](docs/advisory-decisioning.md)
+- [docs/oscal-export.md](docs/oscal-export.md)
+- [docs/release-gates.md](docs/release-gates.md)
+- [docs/release-hygiene.md](docs/release-hygiene.md)
+- [docs/secret-hygiene.md](docs/secret-hygiene.md)
+- [docs/reproducible-builds.md](docs/reproducible-builds.md)
+- [docs/release-attestations.md](docs/release-attestations.md)
+- [docs/install-doctor.md](docs/install-doctor.md)
+- [docs/install-upgrade-rollback.md](docs/install-upgrade-rollback.md)
+- [docs/config-sealing.md](docs/config-sealing.md)
+- [docs/release-profiles.md](docs/release-profiles.md)
+- [docs/policy-packages.md](docs/policy-packages.md)
+- [docs/doctrine-brain.md](docs/doctrine-brain.md)
 - [docs/autonomous-sentinel.md](docs/autonomous-sentinel.md)
-- [docs/threat-model.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/threat-model.md)
-- [docs/recovery.md](/home/pierrebobbystephan/Videos/FFFFFFFFFFFF-DOKTRIN-AI/doktrin_os_tool/docs/recovery.md)
+- [docs/threat-model.md](docs/threat-model.md)
+- [docs/recovery.md](docs/recovery.md)
