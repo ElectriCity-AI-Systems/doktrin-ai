@@ -5,7 +5,7 @@
 
 [![License: PolyForm-NC-1.0.0](https://img.shields.io/badge/license-PolyForm--NC--1.0.0-blue.svg)](LICENSE)
 [![Commercial license](https://img.shields.io/badge/commercial-Doktrin%20AI%20License-orange.svg)](LICENSING.md)
-[![CI](https://github.com/<your-org>/doktrin-ai/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/ElectriCity-AI-Systems/doktrin-ai/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-0070ba.svg)](https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L)
 
 > ### 🛡️ Der autonome Cyber-Wächter für Linux, der niemals schläft — aber niemals blind zuschlägt.
@@ -42,7 +42,7 @@ eingedämmt — bevor Schaden entsteht.
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-org>/doktrin-ai.git
+git clone https://github.com/ElectriCity-AI-Systems/doktrin-ai.git
 cd doktrin-ai
 ./install.sh                 # creates .venv, installs deps, writes templates
 source .venv/bin/activate
