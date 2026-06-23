@@ -1,0 +1,194 @@
+{
+  "brand": {
+    "title": "DOKTRIN-AI",
+    "subtitle": "Doktrin 8.0 · Protect · Govern · Control Plane"
+  },
+  "nav": {
+    "main": "Hauptmenü",
+    "governance": "Governance",
+    "business": "Business",
+    "tools": "Tools",
+    "overview": "Übersicht",
+    "security": "Sicherheit",
+    "health": "System Health",
+    "autonomy": "Autonomie",
+    "actions": "Aktionen",
+    "fleet": "Fleet",
+    "compliance": "Compliance",
+    "trust": "Trust & Provenance",
+    "releases": "Releases",
+    "plans": "Pläne & Preise",
+    "assistant": "AI-Assistent",
+    "settings": "Einstellungen"
+  },
+  "overview": {
+    "title": "Kommandozentrale",
+    "subtitle": "Systemzustand, Sicherheit und offene Maßnahmen auf einen Blick.",
+    "health_score": "Health",
+    "security_score": "Security",
+    "resonance": "Resonanz",
+    "doctrine_state": "Doktrin-Zustand",
+    "open_actions": "Offene Aktionen",
+    "threat_level": "Threat",
+    "last_update": "Letzte Aktualisierung",
+    "quickstatus": "Schnellstatus"
+  },
+  "security": {
+    "title": "Sicherheit & Bedrohungen",
+    "subtitle": "Härtungsstatus, Bedrohungslage und Sentinel-Aktivitäten.",
+    "posture": "Sicherheitsposture",
+    "controls": "Kontrollen",
+    "findings": "Findings",
+    "threats": "Bedrohungen",
+    "sentinel": "Autonomer Sentinel",
+    "sentinel_hint": "Steuerung im Autonomie-Cockpit.",
+    "auto_response": "Auto-Response",
+    "harden": "Härtung",
+    "one_click_harden": "One-Click-Härtung",
+    "run_self_healing": "Self-Healing Tick"
+  },
+  "health": {
+    "title": "System Health",
+    "subtitle": "Ressourcen, Predictive Health und Self-Diagnose.",
+    "resources": "Ressourcen",
+    "processes": "Prozesse",
+    "cpu": "CPU",
+    "ram": "RAM",
+    "disk": "Disk",
+    "swap": "Swap",
+    "load": "Load",
+    "uptime": "Uptime",
+    "sysinfo": "Systeminfo",
+    "drivers": "Health-Treiber",
+    "anomalies": "Anomalien",
+    "top_processes": "Top-Prozesse",
+    "predictions": "Vorhersagen"
+  },
+  "autonomy": {
+    "title": "Autonomie-Cockpit",
+    "subtitle": "Sichere, kontrollierte Steuerung der autonomen Verteidigung.",
+    "current_level": "Aktuelle Autonomie-Stufe",
+    "sentinel": "Sentinel-Detektion",
+    "sentinel_desc": "Bedrohungen autonom erkennen.",
+    "self_healing": "Self-Healing",
+    "self_healing_desc": "Reversible Gegenmaßnahmen automatisch.",
+    "auto_block": "Auto-Block",
+    "auto_block_desc": "Aggressive Quellen automatisch sperren.",
+    "learning": "Learning",
+    "manual": "Manuelle Steuerung",
+    "containment": "Containment aktivieren",
+    "containment_confirm": "Defensiven Containment-Modus jetzt aktivieren?",
+    "updated": "Autonomie aktualisiert",
+    "token_hint": "Das Ändern der Autonomie-Stufe erfordert einen Operator-Token."
+  },
+  "actions": {
+    "title": "Aktionen & Genehmigungen",
+    "subtitle": "Geplante, simulierte und ausgeführte Änderungen.",
+    "queue": "Action Queue",
+    "priority": "Priorität",
+    "action": "Aktion",
+    "risk": "Risiko",
+    "control": "Steuerung",
+    "state_change": "Doktrin-Zustand wechseln",
+    "simulate": "Simulieren",
+    "apply": "Anwenden",
+    "rollback": "Rollback",
+    "why": "Warum?",
+    "approval_required": "Freigabe erforderlich",
+    "no_actions": "Keine offenen Aktionen"
+  },
+  "fleet": {
+    "subtitle": "Verwalten Sie Ihre Geräteflotte und Policies.",
+    "overview": "Fleet Übersicht",
+    "intelligence": "Intelligence"
+  },
+  "hq": {
+    "subscription": "Abo & Testphase",
+    "trial_days_left": "Tage in der Testphase verbleibend",
+    "start_trial": "Testphase starten",
+    "activate": "Aktivieren",
+    "coupling": "Kopplungsprogramm",
+    "coupling_hint": "Erzeugt einen einmaligen Installationsbefehl für ein Kundengerät. Das Gerät läuft danach mit vollem Funktionsumfang, zentral gesteuert und lokal abgesichert.",
+    "create_coupling": "Kopplungsprogramm erzeugen",
+    "enrolled": "gekoppelt",
+    "online": "online",
+    "capacity": "Server-Kapazität",
+    "calc": "Berechnen",
+    "devices": "Gekoppelte Geräte (HQ)",
+    "capacity_ref": "Kapazität – Referenzserver",
+    "max_devices": "Max. Geräte"
+  },
+  "compliance": {
+    "subtitle": "Audit-fertige Reports und Framework-Mappings.",
+    "oscal": "OSCAL JSON",
+    "report": "Executive Report",
+    "score": "Posture Score",
+    "controls": "Controls abgedeckt",
+    "findings": "Offene Findings",
+    "frameworks": "Frameworks (indikativ)",
+    "coverage": "Abdeckung"
+  },
+  "trust": {
+    "subtitle": "Artifact Trust, Signaturen, SBOM und Attestierungen.",
+    "status": "Trust Status",
+    "provenance": "Provenance & Evidence"
+  },
+  "releases": {
+    "subtitle": "Release Gates, Härtung, Attestierungen und Reproduzierbarkeit.",
+    "build": "Build",
+    "verify": "Verify",
+    "gate": "Release Gate",
+    "status": "Release Status"
+  },
+  "plans": {
+    "title": "Pläne & Preise",
+    "subtitle": "Vom Einzelplatz bis zur souveränen Fleet-Control-Plane."
+  },
+  "harden": {
+    "intro": "Wählen Sie ein Härtungsprofil. Jede Änderung wird zuerst simuliert, per Snapshot gesichert und ist reversibel (Timed-Rollback).",
+    "preview_hint": "Vorschau aller Schritte. Jede Aktion ist reversibel (Snapshot + Timed-Rollback). Erst \"Anwenden\" verändert das System – und nur, wenn die Doktrin es zulässt.",
+    "apply": "Anwenden",
+    "apply_hint": "Das Anwenden der Härtung erfordert einen Operator-Token.",
+    "applying": "Wende Härtung an…"
+  },
+  "operator": {
+    "required": "Operator-Freigabe erforderlich",
+    "hint": "Diese privilegierte Aktion erfordert einen Operator-Token."
+  },
+  "assistant": {
+    "title": "DOKTRIN AI-Assistent",
+    "subtitle": "Fragen Sie nach Erklärungen, Empfehlungen oder Genehmigungen.",
+    "placeholder": "Beschreiben Sie ein Problem oder fragen Sie nach Schutz / Optimierung / Fleet...",
+    "send": "Senden",
+    "thinking": "Denkt nach...",
+    "empty": "Wie kann ich Ihr System schützen oder optimieren?"
+  },
+  "settings": {
+    "subtitle": "Sprache, Theme, Operator-Token und Benachrichtigungen.",
+    "appearance": "Darstellung",
+    "language": "Sprache",
+    "theme": "Theme",
+    "operator": "Operator",
+    "operator_token": "Operator Token",
+    "token_hint": "Erforderlich für Apply, Härtung, Autonomie-Änderungen und Zustandswechsel. Wird nur in dieser Browser-Sitzung gespeichert.",
+    "token_saved": "Operator-Token gespeichert."
+  },
+  "common": {
+    "theme": "Theme",
+    "loading": "Laden...",
+    "error": "Fehler",
+    "retry": "Wiederholen",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "details": "Details",
+    "unknown": "Unbekannt",
+    "critical": "Kritisch",
+    "high": "Hoch",
+    "medium": "Mittel",
+    "low": "Niedrig",
+    "success": "Erfolg",
+    "warning": "Warnung",
+    "info": "Info"
+  }
+}

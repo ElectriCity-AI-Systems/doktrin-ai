@@ -1,0 +1,228 @@
+{
+  "default_host_role": "ubuntu_control_plane",
+  "self_healing_enabled": true,
+  "maintenance_windows": [
+    {
+      "days": ["sat", "sun"],
+      "start": "01:00",
+      "end": "05:00"
+    }
+  ],
+  "states": {
+    "observe_only": {
+      "allowed_actions": [],
+      "allowed_risks": []
+    },
+    "safe_mode": {
+      "allowed_actions": [
+        "firewall.block_source",
+        "fail2ban.enable_sshd",
+        "fail2ban.ban_ip",
+        "service.restart_allowed",
+        "containment.activate",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW"]
+    },
+    "controlled_apply": {
+      "allowed_actions": [
+        "firewall.apply_baseline",
+        "firewall.block_source",
+        "fail2ban.enable_sshd",
+        "fail2ban.ban_ip",
+        "ssh.apply_baseline",
+        "patch.refresh_index",
+        "patch.apply_security_updates",
+        "service.restart_allowed",
+        "service.stop_allowed",
+        "resource.journald_vacuum",
+        "resource.tune_swappiness",
+        "containment.activate",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW", "MEDIUM"]
+    },
+    "canary_mode": {
+      "allowed_actions": [
+        "firewall.apply_baseline",
+        "patch.apply_security_updates",
+        "service.restart_allowed",
+        "resource.tune_swappiness",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW", "MEDIUM"]
+    },
+    "containment_mode": {
+      "allowed_actions": [
+        "firewall.block_source",
+        "fail2ban.enable_sshd",
+        "fail2ban.ban_ip",
+        "service.stop_allowed",
+        "containment.activate",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW", "MEDIUM"],
+      "containment_only": true
+    },
+    "rollback_mode": {
+      "allowed_actions": ["rollback.execute"],
+      "allowed_risks": ["LOW", "MEDIUM", "HIGH"]
+    },
+    "self_healing_active": {
+      "allowed_actions": [
+        "firewall.block_source",
+        "fail2ban.enable_sshd",
+        "fail2ban.ban_ip",
+        "service.restart_allowed",
+        "resource.journald_vacuum",
+        "resource.tune_swappiness",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW", "MEDIUM"]
+    },
+    "centaur_mode": {
+      "allowed_actions": [
+        "firewall.apply_baseline",
+        "firewall.block_source",
+        "fail2ban.enable_sshd",
+        "ssh.apply_baseline",
+        "patch.refresh_index",
+        "patch.apply_security_updates",
+        "service.restart_allowed",
+        "service.stop_allowed",
+        "resource.journald_vacuum",
+        "resource.tune_swappiness",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW", "MEDIUM"]
+    },
+    "agent_supervised_mode": {
+      "allowed_actions": [
+        "firewall.block_source",
+        "fail2ban.enable_sshd",
+        "service.restart_allowed",
+        "resource.journald_vacuum",
+        "resource.tune_swappiness",
+        "rollback.execute"
+      ],
+      "allowed_risks": ["LOW", "MEDIUM"]
+    },
+    "emergency_freeze": {
+      "allowed_actions": ["rollback.execute"],
+      "allowed_risks": ["LOW", "MEDIUM", "HIGH"]
+    }
+  },
+  "actions": {
+    "firewall.apply_baseline": {
+      "action_type": "protect",
+      "category": "containment",
+      "risk_level": "MEDIUM",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "firewall.block_source": {
+      "action_type": "protect",
+      "category": "containment",
+      "risk_level": "LOW",
+      "requires_approval": false,
+      "allow_self_healing": true,
+      "maintenance_window_required": false
+    },
+    "fail2ban.enable_sshd": {
+      "action_type": "protect",
+      "category": "containment",
+      "risk_level": "LOW",
+      "requires_approval": false,
+      "allow_self_healing": true,
+      "maintenance_window_required": false
+    },
+    "fail2ban.ban_ip": {
+      "action_type": "protect",
+      "category": "containment",
+      "risk_level": "LOW",
+      "requires_approval": false,
+      "allow_self_healing": true,
+      "maintenance_window_required": false
+    },
+    "ssh.apply_baseline": {
+      "action_type": "protect",
+      "category": "protect",
+      "risk_level": "MEDIUM",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "patch.refresh_index": {
+      "action_type": "maintenance",
+      "category": "protect",
+      "risk_level": "LOW",
+      "requires_approval": false,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "patch.apply_security_updates": {
+      "action_type": "maintenance",
+      "category": "protect",
+      "risk_level": "MEDIUM",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": true
+    },
+    "service.restart_allowed": {
+      "action_type": "availability",
+      "category": "service",
+      "risk_level": "LOW",
+      "requires_approval": false,
+      "allow_self_healing": true,
+      "maintenance_window_required": false
+    },
+    "service.stop_allowed": {
+      "action_type": "containment",
+      "category": "containment",
+      "risk_level": "MEDIUM",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "resource.journald_vacuum": {
+      "action_type": "optimize",
+      "category": "optimize",
+      "risk_level": "LOW",
+      "requires_approval": false,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "resource.tune_swappiness": {
+      "action_type": "optimize",
+      "category": "optimize",
+      "risk_level": "MEDIUM",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "containment.activate": {
+      "action_type": "containment",
+      "category": "containment",
+      "risk_level": "LOW",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    },
+    "rollback.execute": {
+      "action_type": "rollback",
+      "category": "rollback",
+      "risk_level": "LOW",
+      "requires_approval": true,
+      "allow_self_healing": false,
+      "maintenance_window_required": false
+    }
+  },
+  "breakglass": {
+    "required_for_high_risk": true,
+    "allowed_roles": ["breakglass", "admin"]
+  },
+  "health_checks": {
+    "ubuntu_control_plane": ["ufw_status", "load", "memory", "disk"]
+  }
+}

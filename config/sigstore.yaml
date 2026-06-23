@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "binary_candidates": [
+    "cosign"
+  ],
+  "allow_local_bundle_fallback": true
+}

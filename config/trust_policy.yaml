@@ -1,0 +1,26 @@
+{
+  "enabled": true,
+  "required_artifact_types": [
+    "policy_package",
+    "doctrine_package"
+  ],
+  "artifact_policies": {
+    "policy_package": {
+      "verification_required": true,
+      "expected_signer": "local-operator"
+    },
+    "doctrine_package": {
+      "verification_required": true,
+      "expected_signer": "local-operator"
+    },
+    "sbom_export": {
+      "verification_required": false
+    },
+    "aibom_export": {
+      "verification_required": false
+    },
+    "oscal_export": {
+      "verification_required": false
+    }
+  }
+}

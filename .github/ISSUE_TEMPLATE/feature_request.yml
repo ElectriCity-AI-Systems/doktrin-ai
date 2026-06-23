@@ -1,0 +1,25 @@
+name: "Feature request"
+description: "Suggest an idea for DOKTRIN-AI"
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do? What's missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Doctrine invariants
+      description: New features must respect these (see CONTRIBUTING.md).
+      options:
+        - label: "It stays fail-closed and feature/config gated"
+        - label: "It does not add host mutation outside the allowlist + can_apply_change gate"

@@ -1,0 +1,16 @@
+{
+  "services": {
+    "ssh": {
+      "systemd_name": "ssh",
+      "health_checks": ["service_active", "ssh_port"]
+    },
+    "nginx": {
+      "systemd_name": "nginx",
+      "health_checks": ["service_active"]
+    },
+    "doktrin-ai-web": {
+      "systemd_name": "doktrin-ai-web",
+      "health_checks": ["service_active"]
+    }
+  }
+}

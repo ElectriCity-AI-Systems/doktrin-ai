@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block title %}DOKTRIN-AI — Command Center{% endblock %}
+
+{% block content %}
+<!-- ===================== OVERVIEW ===================== -->
+<section class="page" id="page-overview">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title" data-i18n="overview.title">Kommandozentrale</h1>
+      <p class="page-subtitle" data-i18n="overview.subtitle">Systemzustand, Sicherheit und offene Maßnahmen auf einen Blick.</p>
+    </div>
+    <div class="flex gap-2">
+      <button class="btn btn-primary" id="btn-one-click-harden" data-i18n="security.one_click_harden">One-Click-Härtung</button>
+      <button class="btn btn-secondary" id="btn-self-healing-tick" data-i18n="security.run_self_healing">Self-Healing Tick</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-4 mb-4">
+    <div class="card kpi-card"><div class="card-body text-center">
+      <div class="gauge" id="overview-health-gauge"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">—</span><span class="label" data-i18n="overview.health_score">Health</span></div></div>
+      <div class="mt-2 text-sm text-muted" id="overview-health-detail">—</div>
+    </div></div>
+    <div class="card kpi-card"><div class="card-body text-center">
+      <div class="gauge" id="overview-security-gauge"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">—</span><span class="label" data-i18n="overview.security_score">Security</span></div></div>
+      <div class="mt-2 text-sm text-muted" id="overview-security-detail">—</div>
+    </div></div>
+    <div class="card kpi-card"><div class="card-body text-center">
+      <div class="gauge" id="overview-resonance-gauge"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">—</span><span class="label" data-i18n="overview.resonance">Resonanz</span></div></div>
+      <div class="mt-2 text-sm text-muted" id="overview-resonance-detail">LOW</div>
+    </div></div>
+    <div class="card kpi-card"><div class="card-body text-center">
+      <div class="gauge" id="overview-threat-gauge"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">—</span><span class="label" data-i18n="overview.threat_level">Threat</span></div></div>
+      <div class="mt-2 text-sm text-muted" id="overview-threat-detail">—</div>
+    </div></div>
+  </div>
+
+  <div class="grid grid-cols-3">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="overview.open_actions">Offene Aktionen</span><span class="badge badge-muted" id="overview-action-count">0</span></div>
+      <div class="card-body"><ul class="list-group" id="overview-action-list"><li class="list-item text-muted" data-i18n="actions.no_actions">Keine offenen Aktionen</li></ul></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="overview.last_update">Letzte Aktualisierung</span><span class="badge badge-info" id="overview-snap-time">—</span></div>
+      <div class="card-body">
+        <div class="grid grid-cols-2 gap-2 text-sm metric-grid">
+          <div><span class="text-muted">CPU</span><div class="font-mono" id="overview-cpu">—</div></div>
+          <div><span class="text-muted">RAM</span><div class="font-mono" id="overview-ram">—</div></div>
+          <div><span class="text-muted">Disk</span><div class="font-mono" id="overview-disk">—</div></div>
+          <div><span class="text-muted">Load</span><div class="font-mono" id="overview-load">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="overview.quickstatus">Schnellstatus</span><span class="badge badge-success" id="overview-doctrine-badge">observe_only</span></div>
+      <div class="card-body">
+        <ul class="list-group text-sm" id="overview-quick-list">
+          <li class="list-item"><span>Doctrine Brain</span> <span class="font-mono text-muted" id="overview-brain-mode">—</span></li>
+          <li class="list-item"><span>Executor</span> <span class="font-mono text-muted" id="overview-executor">—</span></li>
+          <li class="list-item"><span>Fleet</span> <span class="font-mono text-muted" id="overview-fleet">—</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECURITY ===================== -->
+<section class="page hidden" id="page-security">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title" data-i18n="security.title">Sicherheit & Bedrohungen</h1>
+      <p class="page-subtitle" data-i18n="security.subtitle">Härtungsstatus, Bedrohungslage und Sentinel-Aktivitäten.</p>
+    </div>
+    <div class="flex gap-2"><button class="btn btn-primary" id="btn-one-click-harden-2" data-i18n="security.one_click_harden">One-Click-Härtung</button></div>
+  </div>
+
+  <div class="tabs" id="security-tabs">
+    <button class="tab active" data-tab="posture" data-i18n="security.posture">Posture</button>
+    <button class="tab" data-tab="threats" data-i18n="security.threats">Bedrohungen</button>
+    <button class="tab" data-tab="sentinel" data-i18n="security.sentinel">Sentinel</button>
+    <button class="tab" data-tab="harden" data-i18n="security.harden">Härtung</button>
+  </div>
+
+  <div class="tab-panel active" data-tab="posture">
+    <div class="grid grid-cols-2">
+      <div class="card">
+        <div class="card-header"><span class="card-title" data-i18n="security.posture">Sicherheitsposture</span><span id="security-posture-badge" class="badge badge-success">hardened</span></div>
+        <div class="card-body">
+          <div class="flex items-center gap-4 mb-3">
+            <div class="gauge" id="security-score-gauge"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">—</span><span class="label">Score</span></div></div>
+            <div><div class="h3" id="security-score-text">—/100</div><div class="text-muted text-sm" id="security-controls">UFW – · Updates – · Ports –</div></div>
+          </div>
+          <ul class="list-group" id="security-findings-list"><li class="list-item text-muted">Keine Findings</li></ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title" data-i18n="security.controls">Kontrollen</span></div>
+        <div class="card-body table-wrap"><table><thead><tr><th>Kontrolle</th><th>Wert</th><th>Hinweis</th></tr></thead><tbody id="security-controls-table"><tr><td colspan="3" class="text-muted">Laden…</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab="threats">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="security.threats">Bedrohungen</span><span id="threat-level-badge" class="badge badge-success">LOW</span></div>
+      <div class="card-body"><ul class="list-group" id="threat-list"><li class="list-item text-muted">Keine Bedrohungen erkannt</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab="sentinel">
+    <div class="grid grid-cols-2">
+      <div class="card">
+        <div class="card-header"><span class="card-title" data-i18n="security.sentinel">Autonomer Sentinel</span><span id="sentinel-status-badge" class="badge badge-success">aktiv</span></div>
+        <div class="card-body">
+          <ul class="list-group text-sm" id="sentinel-config-list">
+            <li class="list-item"><span data-i18n="autonomy.self_healing">Self-Healing</span><span class="font-mono" id="sentinel-self-healing">—</span></li>
+            <li class="list-item"><span data-i18n="autonomy.auto_block">Auto-Block</span><span class="font-mono" id="sentinel-auto-block">—</span></li>
+            <li class="list-item"><span data-i18n="autonomy.learning">Learning</span><span class="font-mono" id="sentinel-learning">—</span></li>
+          </ul>
+          <p class="text-sm text-muted mt-2" data-i18n="security.sentinel_hint">Steuerung im Autonomie-Cockpit.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title" data-i18n="security.auto_response">Auto-Response</span></div>
+        <div class="card-body"><ul class="list-group" id="sentinel-actions-list"><li class="list-item text-muted">Keine Auto-Aktionen</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab="harden">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="security.one_click_harden">One-Click-Härtung</span></div>
+      <div class="card-body">
+        <p class="text-muted mb-3" data-i18n="harden.intro">Wählen Sie ein Härtungsprofil. Jede Änderung wird zuerst simuliert, per Snapshot gesichert und ist reversibel (Timed-Rollback).</p>
+        <div class="harden-grid">
+          <button class="harden-card harden-profile" data-profile="b2c_default"><span class="harden-card-icon">🏠</span><span class="harden-card-name">Standard (B2C)</span><span class="harden-card-sub">Einzelplatz / kleiner Server</span></button>
+          <button class="harden-card harden-profile" data-profile="b2b_server"><span class="harden-card-icon">🏢</span><span class="harden-card-name">Server (B2B)</span><span class="harden-card-sub">Produktion / Team</span></button>
+          <button class="harden-card harden-profile" data-profile="docker_host"><span class="harden-card-icon">🐳</span><span class="harden-card-name">Docker Host</span><span class="harden-card-sub">Container / CI</span></button>
+          <button class="harden-card harden-profile" data-profile="gpu_node"><span class="harden-card-icon">⚡</span><span class="harden-card-name">GPU / AI Node</span><span class="harden-card-sub">Compute / Training</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HEALTH ===================== -->
+<section class="page hidden" id="page-health">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title" data-i18n="health.title">System Health</h1>
+      <p class="page-subtitle" data-i18n="health.subtitle">Ressourcen, Predictive Health und Self-Diagnose.</p>
+    </div>
+    <span class="badge badge-success" id="health-score-badge">—</span>
+  </div>
+
+  <div class="tabs" id="health-tabs">
+    <button class="tab active" data-tab="resources" data-i18n="health.resources">Ressourcen</button>
+    <button class="tab" data-tab="predictions" data-i18n="health.predictions">Vorhersagen</button>
+    <button class="tab" data-tab="processes" data-i18n="health.processes">Prozesse</button>
+  </div>
+
+  <div class="tab-panel active" data-tab="resources">
+    <div class="grid grid-cols-4 mb-4">
+      <div class="card kpi-card"><div class="card-body text-center"><div class="gauge" id="gauge-cpu"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">0%</span><span class="label" data-i18n="health.cpu">CPU</span></div></div></div></div>
+      <div class="card kpi-card"><div class="card-body text-center"><div class="gauge" id="gauge-ram"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">0%</span><span class="label" data-i18n="health.ram">RAM</span></div></div></div></div>
+      <div class="card kpi-card"><div class="card-body text-center"><div class="gauge" id="gauge-disk"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">0%</span><span class="label" data-i18n="health.disk">Disk</span></div></div></div></div>
+      <div class="card kpi-card"><div class="card-body text-center"><div class="gauge" id="gauge-swap"><svg viewBox="0 0 90 90"><circle class="gauge-bg" cx="45" cy="45" r="36"/><circle class="gauge-arc" cx="45" cy="45" r="36"/></svg><div class="gauge-value"><span class="val">0%</span><span class="label" data-i18n="health.swap">Swap</span></div></div></div></div>
+    </div>
+    <div class="grid grid-cols-2">
+      <div class="card">
+        <div class="card-header"><span class="card-title" data-i18n="health.sysinfo">Systeminfo</span></div>
+        <div class="card-body"><div class="grid grid-cols-2 gap-3 text-sm metric-grid">
+          <div><span class="text-muted" data-i18n="health.load">Load</span><div class="font-mono" id="health-load">—</div></div>
+          <div><span class="text-muted" data-i18n="health.uptime">Uptime</span><div class="font-mono" id="health-uptime">—</div></div>
+          <div><span class="text-muted">OS</span><div class="font-mono" id="health-os">—</div></div>
+          <div><span class="text-muted">Kernel</span><div class="font-mono" id="health-kernel">—</div></div>
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title" data-i18n="health.drivers">Health-Treiber</span></div>
+        <div class="card-body"><ul class="list-group" id="health-drivers-list"><li class="list-item text-muted">Laden…</li></ul></div>
+      </div>
+    </div>
+    <div class="card mt-4">
+      <div class="card-header"><span class="card-title" data-i18n="health.anomalies">Anomalien</span></div>
+      <div class="card-body"><ul class="list-group" id="health-anomaly-list"><li class="list-item text-muted">Keine Anomalien</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab="predictions">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="health.predictions">Vorhersagen</span></div>
+      <div class="card-body"><ul class="list-group" id="health-predictions-list"><li class="list-item text-muted">Keine Risiko-Vorhersagen</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tab-panel" data-tab="processes">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="health.top_processes">Top-Prozesse</span></div>
+      <div class="card-body table-wrap"><table><thead><tr><th>Name</th><th>PID</th><th>CPU%</th><th>MEM%</th></tr></thead><tbody id="health-proc-table"><tr><td colspan="4" class="text-muted">Laden…</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACTIONS ===================== -->
+<section class="page hidden" id="page-actions">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title" data-i18n="actions.title">Aktionen & Genehmigungen</h1>
+      <p class="page-subtitle" data-i18n="actions.subtitle">Geplante, simulierte und ausgeführte Änderungen.</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title" data-i18n="actions.queue">Action Queue</span><span id="actions-mode" class="badge badge-muted">—</span></div>
+    <div class="card-body table-wrap"><table><thead><tr><th data-i18n="actions.priority">Priorität</th><th data-i18n="actions.action">Aktion</th><th data-i18n="actions.risk">Risiko</th><th>Status</th><th data-i18n="actions.control">Steuerung</th></tr></thead><tbody id="actions-table"><tr><td colspan="5" class="text-muted">Laden…</td></tr></tbody></table></div>
+  </div>
+  <div class="card mt-4">
+    <div class="card-header"><span class="card-title" data-i18n="actions.state_change">Doktrin-Zustand wechseln</span></div>
+    <div class="card-body"><div class="flex gap-2 flex-wrap" id="state-buttons"></div></div>
+  </div>
+</section>
+
+<!-- ===================== AUTONOMY ===================== -->
+<section class="page hidden" id="page-autonomy">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title" data-i18n="autonomy.title">Autonomie-Cockpit</h1>
+      <p class="page-subtitle" data-i18n="autonomy.subtitle">Sichere, kontrollierte Steuerung der autonomen Verteidigung.</p>
+    </div>
+    <span class="badge badge-info" id="autonomy-level-badge">—</span>
+  </div>
+
+  <div class="card autonomy-hero mb-4">
+    <div class="card-body">
+      <div class="text-sm text-muted" data-i18n="autonomy.current_level">Aktuelle Autonomie-Stufe</div>
+      <div class="h1" id="autonomy-level">—</div>
+      <p class="text-muted" id="autonomy-desc">—</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3">
+    <div class="card toggle-card">
+      <div class="card-body">
+        <div class="flex items-center justify-between">
+          <div><div class="font-medium" data-i18n="autonomy.sentinel">Sentinel-Detektion</div><div class="text-sm text-muted" data-i18n="autonomy.sentinel_desc">Bedrohungen autonom erkennen.</div></div>
+          <label class="switch"><input type="checkbox" class="autonomy-toggle" data-switch="sentinel_enabled"><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="card toggle-card">
+      <div class="card-body">
+        <div class="flex items-center justify-between">
+          <div><div class="font-medium" data-i18n="autonomy.self_healing">Self-Healing</div><div class="text-sm text-muted" data-i18n="autonomy.self_healing_desc">Reversible Gegenmaßnahmen automatisch.</div></div>
+          <label class="switch"><input type="checkbox" class="autonomy-toggle" data-switch="self_healing_enabled"><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="card toggle-card">
+      <div class="card-body">
+        <div class="flex items-center justify-between">
+          <div><div class="font-medium" data-i18n="autonomy.auto_block">Auto-Block</div><div class="text-sm text-muted" data-i18n="autonomy.auto_block_desc">Aggressive Quellen automatisch sperren.</div></div>
+          <label class="switch"><input type="checkbox" class="autonomy-toggle" data-switch="auto_block_sources"><span class="slider"></span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <div class="card-header"><span class="card-title" data-i18n="autonomy.manual">Manuelle Steuerung</span></div>
+    <div class="card-body flex gap-2 flex-wrap">
+      <button class="btn btn-secondary" id="btn-autonomy-self-healing" data-i18n="security.run_self_healing">Self-Healing Tick</button>
+      <button class="btn btn-danger" id="btn-autonomy-containment" data-i18n="autonomy.containment">Containment aktivieren</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FLEET ===================== -->
+<section class="page hidden" id="page-fleet">
+  <div class="page-header">
+    <div><h1 class="page-title" data-i18n="nav.fleet">Fleet</h1><p class="page-subtitle" data-i18n="fleet.subtitle">Verwalten Sie Ihre Geräteflotte und Policies.</p></div>
+    <span class="badge badge-muted" id="fleet-server-mode">—</span>
+  </div>
+
+  <!-- Fleet-HQ: Abo, Kopplung, Geräte -->
+  <div class="grid grid-cols-3 mb-4">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="hq.subscription">Abo & Testphase</span><span id="hq-sub-badge" class="badge badge-info">—</span></div>
+      <div class="card-body">
+        <div class="h2" id="hq-trial-days">—</div>
+        <div class="text-sm text-muted mb-3" data-i18n="hq.trial_days_left">Tage in der Testphase verbleibend</div>
+        <ul class="list-group text-sm" id="hq-sub-list"><li class="list-item text-muted">Laden…</li></ul>
+        <div class="flex gap-2 mt-3">
+          <button class="btn btn-sm btn-secondary" id="btn-start-trial" data-i18n="hq.start_trial">Testphase starten</button>
+          <button class="btn btn-sm btn-secondary" id="btn-activate-sub" data-i18n="hq.activate">Aktivieren</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="hq.coupling">Kopplungsprogramm</span></div>
+      <div class="card-body">
+        <p class="text-sm text-muted mb-3" data-i18n="hq.coupling_hint">Erzeugt einen einmaligen Installationsbefehl für ein Kundengerät. Das Gerät läuft danach mit vollem Funktionsumfang, zentral gesteuert und lokal abgesichert.</p>
+        <div class="grid grid-cols-2 gap-2 text-center mb-3">
+          <div class="stat"><div class="stat-val" id="hq-enrolled">0</div><div class="stat-label" data-i18n="hq.enrolled">gekoppelt</div></div>
+          <div class="stat"><div class="stat-val text-success" id="hq-online">0</div><div class="stat-label" data-i18n="hq.online">online</div></div>
+        </div>
+        <button class="btn btn-primary w-full" id="btn-create-coupling" data-i18n="hq.create_coupling">Kopplungsprogramm erzeugen</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="hq.capacity">Server-Kapazität</span></div>
+      <div class="card-body">
+        <div class="grid grid-cols-3 gap-2 mb-2">
+          <div><label class="form-label">vCPU</label><input class="form-input" id="cap-vcpu" type="number" value="4" min="1"/></div>
+          <div><label class="form-label">RAM GB</label><input class="form-input" id="cap-ram" type="number" value="8" min="1"/></div>
+          <div><label class="form-label">Mbps</label><input class="form-input" id="cap-link" type="number" value="250" min="1"/></div>
+        </div>
+        <button class="btn btn-secondary w-full mb-2" id="btn-capacity-calc" data-i18n="hq.calc">Berechnen</button>
+        <div id="cap-result" class="text-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header"><span class="card-title" data-i18n="hq.devices">Gekoppelte Geräte (HQ)</span><span id="hq-device-count" class="badge badge-muted">0</span></div>
+    <div class="card-body table-wrap"><table><thead><tr><th>Gerät</th><th>Mandant</th><th>Status</th><th>Health</th><th>Zuletzt</th><th data-i18n="actions.control">Steuerung</th></tr></thead><tbody id="hq-device-table"><tr><td colspan="6" class="text-muted">Keine gekoppelten Geräte</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header"><span class="card-title" data-i18n="hq.capacity_ref">Kapazität – Referenzserver</span></div>
+    <div class="card-body table-wrap"><table><thead><tr><th>Server</th><th>vCPU / RAM</th><th data-i18n="hq.max_devices">Max. Geräte</th><th>Engpass</th><th>Standard-Kunden</th><th>Pro-Kunden</th></tr></thead><tbody id="hq-capacity-table"><tr><td colspan="6" class="text-muted">Laden…</td></tr></tbody></table></div>
+  </div>
+
+  <div class="grid grid-cols-2">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="fleet.overview">Fleet Übersicht (lokal)</span><span id="fleet-stage" class="badge badge-muted">—</span></div>
+      <div class="card-body"><div id="fleet-summary" class="text-muted mb-3">Laden…</div><div id="fleet-devices" class="grid grid-cols-2 gap-2"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="fleet.intelligence">Intelligence</span></div>
+      <div class="card-body"><ul class="list-group" id="fleet-intelligence-list"><li class="list-item text-muted">Laden…</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPLIANCE ===================== -->
+<section class="page hidden" id="page-compliance">
+  <div class="page-header">
+    <div><h1 class="page-title" data-i18n="nav.compliance">Compliance</h1><p class="page-subtitle" data-i18n="compliance.subtitle">Audit-fertige Reports und Framework-Mappings.</p></div>
+    <div class="flex gap-2">
+      <button class="btn btn-secondary" id="btn-export-oscal" data-i18n="compliance.oscal">OSCAL JSON</button>
+      <button class="btn btn-primary" id="btn-export-pdf" data-i18n="compliance.report">Executive Report</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-3">
+    <div class="card"><div class="card-body text-center"><div class="h2" id="compliance-score">—</div><div class="text-muted" data-i18n="compliance.score">Posture Score</div></div></div>
+    <div class="card"><div class="card-body text-center"><div class="h2" id="compliance-controls">—</div><div class="text-muted" data-i18n="compliance.controls">Controls abgedeckt</div></div></div>
+    <div class="card"><div class="card-body text-center"><div class="h2" id="compliance-findings">—</div><div class="text-muted" data-i18n="compliance.findings">Offene Findings</div></div></div>
+  </div>
+  <div class="card mt-4">
+    <div class="card-header"><span class="card-title" data-i18n="compliance.frameworks">Frameworks (indikativ)</span></div>
+    <div class="card-body table-wrap"><table><thead><tr><th>Framework</th><th data-i18n="compliance.coverage">Abdeckung</th><th>%</th><th>Status</th></tr></thead><tbody id="compliance-table"><tr><td colspan="4" class="text-muted">Laden…</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<!-- ===================== TRUST ===================== -->
+<section class="page hidden" id="page-trust">
+  <div class="page-header"><div><h1 class="page-title" data-i18n="nav.trust">Trust & Provenance</h1><p class="page-subtitle" data-i18n="trust.subtitle">Artifact Trust, Signaturen, SBOM und Attestierungen.</p></div></div>
+  <div class="grid grid-cols-2">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="trust.status">Trust Status</span><span id="trust-summary" class="badge badge-muted">—</span></div>
+      <div class="card-body"><ul class="list-group" id="trust-panel"><li class="list-item text-muted">Laden…</li></ul></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="trust.provenance">Provenance & Evidence</span></div>
+      <div class="card-body"><ul class="list-group" id="provenance-panel"><li class="list-item text-muted">Laden…</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RELEASES ===================== -->
+<section class="page hidden" id="page-releases">
+  <div class="page-header">
+    <div><h1 class="page-title" data-i18n="nav.releases">Releases</h1><p class="page-subtitle" data-i18n="releases.subtitle">Release Gates, Härtung, Attestierungen und Reproduzierbarkeit.</p></div>
+    <div class="flex gap-2">
+      <select class="form-select" id="release-profile-selector" style="width:auto"><option value="dev">dev</option></select>
+      <button class="btn btn-primary" id="btn-release-build" data-i18n="releases.build">Build</button>
+      <button class="btn btn-secondary" id="btn-release-verify" data-i18n="releases.verify">Verify</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-2">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="releases.gate">Release Gate</span><span id="release-gate-status" class="badge badge-muted">—</span></div>
+      <div class="card-body"><ul class="list-group" id="release-gate-panel"><li class="list-item text-muted">Laden…</li></ul></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="releases.status">Release Status</span><span id="release-status" class="badge badge-muted">—</span></div>
+      <div class="card-body"><ul class="list-group" id="release-panel"><li class="list-item text-muted">Laden…</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLANS (B2C/B2B) ===================== -->
+<section class="page hidden" id="page-plans">
+  <div class="page-header">
+    <div><h1 class="page-title" data-i18n="plans.title">Pläne & Preise</h1><p class="page-subtitle" data-i18n="plans.subtitle">Vom Einzelplatz bis zur souveränen Fleet-Control-Plane.</p></div>
+  </div>
+  <div class="grid grid-cols-2" id="plans-grid"><div class="text-muted">Laden…</div></div>
+</section>
+
+<!-- ===================== ASSISTANT ===================== -->
+<section class="page hidden" id="page-assistant">
+  <div class="page-header"><div><h1 class="page-title" data-i18n="assistant.title">DOKTRIN AI-Assistent</h1><p class="page-subtitle" data-i18n="assistant.subtitle">Fragen Sie nach Erklärungen, Empfehlungen oder Genehmigungen.</p></div></div>
+  <div class="card chat-card">
+    <div class="card-body chat-scroll" id="chat-messages">
+      <div class="empty-state"><div class="empty-state-icon">⚙️</div><div class="h3">DOKTRIN-AI</div><p class="text-muted" data-i18n="assistant.empty">Wie kann ich Ihr System schützen oder optimieren?</p></div>
+    </div>
+    <div class="card-footer chat-input-row">
+      <textarea id="chat-input" class="form-textarea" rows="1" data-i18n-placeholder="assistant.placeholder" placeholder="Beschreiben Sie ein Problem oder fragen Sie nach Schutz / Optimierung / Fleet..."></textarea>
+      <button class="btn btn-primary" id="chat-send" data-i18n="assistant.send">Senden</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SETTINGS ===================== -->
+<section class="page hidden" id="page-settings">
+  <div class="page-header"><div><h1 class="page-title" data-i18n="nav.settings">Einstellungen</h1><p class="page-subtitle" data-i18n="settings.subtitle">Sprache, Theme, Operator-Token und Benachrichtigungen.</p></div></div>
+  <div class="grid grid-cols-2">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="settings.appearance">Darstellung</span></div>
+      <div class="card-body">
+        <div class="form-group"><label class="form-label" data-i18n="settings.language">Sprache</label><select class="form-select" id="settings-locale"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+        <div class="form-group"><label class="form-label" data-i18n="settings.theme">Theme</label><select class="form-select" id="settings-theme"><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High Contrast</option></select></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="settings.operator">Operator</span></div>
+      <div class="card-body">
+        <div class="form-group"><label class="form-label" data-i18n="settings.operator_token">Operator Token</label><input type="password" class="form-input" id="settings-token" placeholder="Token für privilegierte Aktionen" autocomplete="off"/></div>
+        <p class="text-sm text-muted mb-3" data-i18n="settings.token_hint">Erforderlich für Apply, Härtung, Autonomie-Änderungen und Zustandswechsel. Wird nur in dieser Browser-Sitzung gespeichert.</p>
+        <button class="btn btn-secondary" id="btn-save-token" data-i18n="common.save">Speichern</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="/static/js/app.js"></script>
+{% endblock %}

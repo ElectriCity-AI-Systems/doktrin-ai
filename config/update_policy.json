@@ -1,0 +1,7 @@
+{
+  "security_only_default": true,
+  "maintenance_window_required": true,
+  "allow_dist_upgrade": false,
+  "autoremove_apply_enabled": false,
+  "reboot_required_indicator": "/var/run/reboot-required"
+}

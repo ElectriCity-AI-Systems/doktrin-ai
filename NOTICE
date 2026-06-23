@@ -1,0 +1,62 @@
+DOKTRIN-AI
+Copyright (c) 2026 Pierre Stephan. All rights reserved.
+
+Required Notice: Copyright (c) 2026 DOKTRIN-AI / Pierre Stephan
+(https://github.com/<your-org>/doktrin-ai)
+
+================================================================================
+WHAT THIS NOTICE COVERS
+================================================================================
+
+DOKTRIN-AI is published under a LAYERED license model. Different parts of this
+repository are governed by different terms. Read this before using, copying,
+modifying, or distributing any part of it.
+
+--------------------------------------------------------------------------------
+1. SOURCE CODE  ->  PolyForm Noncommercial License 1.0.0  (see LICENSE)
+--------------------------------------------------------------------------------
+The application source code (Python modules, templates, static assets, tests,
+scripts, build tooling) is licensed for NONCOMMERCIAL use only under the
+PolyForm Noncommercial License 1.0.0. You may run, study, modify, and share it
+for personal, research, educational, and other noncommercial purposes, free of
+charge ("pay what you want" — voluntary support is appreciated, see FUNDING).
+
+--------------------------------------------------------------------------------
+2. DOCTRINE, SAFETY MODEL, ARCHITECTURE, BRAND  ->  ALL RIGHTS RESERVED
+--------------------------------------------------------------------------------
+The following are PROPRIETARY and NOT licensed under PolyForm or any open
+license. No rights are granted to reuse, relicense, redistribute (other than
+verbatim as part of running this software for a permitted noncommercial
+purpose), or create derivative works from them without prior written permission:
+
+  * The DOKTRIN / "System-Doktrin 8.0" doctrine text and any successor
+    versions, including "Doktrin04.04.2026-Version-8.0.txt".
+  * The DOKTRIN-AI safety model and fail-closed governance design
+    (doctrine state machine, can_apply_change gating logic, resonance model).
+  * The overall system architecture, module composition, and the
+    Fleet-HQ / central-steering design.
+  * The names, marks, and logos "DOKTRIN", "DOKTRIN-AI", and associated
+    branding (the "Marks"). The PolyForm license does NOT grant trademark
+    rights. You may not use the Marks to name, brand, or promote your own
+    distribution or service without written permission, except for accurate
+    nominative reference (e.g. "based on DOKTRIN-AI").
+
+--------------------------------------------------------------------------------
+3. COMMERCIAL USE  ->  Doktrin AI Commercial License  (separate, paid)
+--------------------------------------------------------------------------------
+Any commercial use of the software — including use within a business, offering
+it (or a derivative) as a paid product or hosted/managed service, or any use
+with anticipated commercial application — is NOT permitted under PolyForm and
+requires a separate Doktrin AI Commercial License. See LICENSING.md.
+
+--------------------------------------------------------------------------------
+4. FLEET-HQ / B2B  ->  separate paid license tier
+--------------------------------------------------------------------------------
+The Fleet-HQ server mode (DOKTRIN_SERVER_MODE=1: central remote management,
+subscription/enrollment/coupling, multi-device steering) is intended for
+commercial fleet operation and is offered under a separate paid license tier.
+See LICENSING.md.
+
+================================================================================
+Contact for commercial / Fleet-HQ / OEM licensing: pierrestephan57@gmail.com
+================================================================================

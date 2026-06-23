@@ -1,0 +1,19 @@
+{
+  "signals": [
+    "cpu_percent",
+    "ram_percent",
+    "swap_percent",
+    "public_ports",
+    "security_posture",
+    "artifact_completeness_score",
+    "risk_class",
+    "failed_auth_events_recent"
+  ],
+  "incident_triggers": [
+    "security_score >= 0.75",
+    "observability_unknown for critical controls",
+    "artifact completeness below threshold",
+    "rollback validation failure"
+  ],
+  "review_cycle": "continuous runtime + halbjaehrlicher doctrine review"
+}

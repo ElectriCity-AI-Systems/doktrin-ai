@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "patterns": [".env", ".env.*", "**/.env", "**/.env.*"],
+      "action": "block",
+      "severity": "CRITICAL",
+      "reason": ".env darf niemals in Release-Bundles enthalten sein."
+    },
+    {
+      "patterns": [".venv/*", "**/.venv/*", ".venv", "**/.venv"],
+      "action": "block",
+      "severity": "CRITICAL",
+      "reason": ".venv darf niemals verteilt werden."
+    },
+    {
+      "patterns": ["**/__pycache__/*", "__pycache__/*", "*.pyc", "*.pyo", ".pytest_cache/*"],
+      "action": "remove",
+      "severity": "LOW",
+      "reason": "Bytecode- oder Test-Residue werden entfernt."
+    },
+    {
+      "patterns": ["storage/*.db", "storage/*.jsonl", "storage/*.json", "logs/*", ".snapshots/*", "tmp/*", "startup_log.txt", "audit_log.jsonl"],
+      "action": "block",
+      "severity": "CRITICAL",
+      "reason": "Runtime-Artefakte, Logs und lokale Datenbanken duerfen nicht ausgeliefert werden."
+    },
+    {
+      "patterns": ["crash*", "*.core", "*.dump"],
+      "action": "block",
+      "severity": "HIGH",
+      "reason": "Crash-Artefakte duerfen nicht in Releases gelangen."
+    }
+  ]
+}

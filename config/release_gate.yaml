@@ -1,0 +1,119 @@
+{
+  "enabled": true,
+  "default_profile": "dev",
+  "required_checks": [
+    "tests_passed",
+    "hygiene_scan_passed",
+    "secret_scan_passed",
+    "sbom_export_succeeded",
+    "aibom_export_succeeded",
+    "docs_minimum_present",
+    "install_doctor_passed",
+    "smoke_tests_passed",
+    "rollback_bundle_present",
+    "required_approvals_present",
+    "rollback_plan_available"
+  ],
+  "warning_checks": [
+    "signature_valid",
+    "provenance_present",
+    "attestation_present",
+    "signed_policy_package_present",
+    "signed_doctrine_package_present",
+    "reproducibility_check_passed"
+  ],
+  "profiles": {
+    "dev": {
+      "required_checks": [
+        "tests_passed",
+        "hygiene_scan_passed",
+        "secret_scan_passed",
+        "sbom_export_succeeded",
+        "aibom_export_succeeded",
+        "docs_minimum_present",
+        "install_doctor_passed",
+        "smoke_tests_passed",
+        "rollback_bundle_present",
+        "required_approvals_present",
+        "rollback_plan_available"
+      ],
+      "warning_checks": [
+        "signature_valid",
+        "provenance_present",
+        "attestation_present",
+        "signed_policy_package_present",
+        "signed_doctrine_package_present",
+        "reproducibility_check_passed"
+      ]
+    },
+    "pilot": {
+      "required_checks": [
+        "tests_passed",
+        "hygiene_scan_passed",
+        "secret_scan_passed",
+        "sbom_export_succeeded",
+        "aibom_export_succeeded",
+        "docs_minimum_present",
+        "install_doctor_passed",
+        "smoke_tests_passed",
+        "rollback_bundle_present",
+        "required_approvals_present",
+        "rollback_plan_available",
+        "provenance_present",
+        "signed_policy_package_present",
+        "signed_doctrine_package_present"
+      ],
+      "warning_checks": [
+        "attestation_present",
+        "signature_valid",
+        "reproducibility_check_passed"
+      ]
+    },
+    "prod": {
+      "required_checks": [
+        "tests_passed",
+        "hygiene_scan_passed",
+        "secret_scan_passed",
+        "reproducibility_check_passed",
+        "signed_policy_package_present",
+        "signed_doctrine_package_present",
+        "provenance_present",
+        "attestation_present",
+        "sbom_export_succeeded",
+        "aibom_export_succeeded",
+        "docs_minimum_present",
+        "install_doctor_passed",
+        "smoke_tests_passed",
+        "rollback_bundle_present",
+        "required_approvals_present",
+        "policy_compatibility_passed",
+        "rollback_plan_available",
+        "signature_valid"
+      ],
+      "warning_checks": []
+    },
+    "sovereign": {
+      "required_checks": [
+        "tests_passed",
+        "hygiene_scan_passed",
+        "secret_scan_passed",
+        "reproducibility_check_passed",
+        "signed_policy_package_present",
+        "signed_doctrine_package_present",
+        "provenance_present",
+        "attestation_present",
+        "sbom_export_succeeded",
+        "aibom_export_succeeded",
+        "docs_minimum_present",
+        "install_doctor_passed",
+        "smoke_tests_passed",
+        "rollback_bundle_present",
+        "required_approvals_present",
+        "policy_compatibility_passed",
+        "rollback_plan_available",
+        "signature_valid"
+      ],
+      "warning_checks": []
+    }
+  }
+}

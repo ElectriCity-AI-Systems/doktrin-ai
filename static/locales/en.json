@@ -1,0 +1,194 @@
+{
+  "brand": {
+    "title": "DOKTRIN-AI",
+    "subtitle": "Doctrine 8.0 · Protect · Govern · Control Plane"
+  },
+  "nav": {
+    "main": "Main",
+    "governance": "Governance",
+    "business": "Business",
+    "tools": "Tools",
+    "overview": "Overview",
+    "security": "Security",
+    "health": "System Health",
+    "autonomy": "Autonomy",
+    "actions": "Actions",
+    "fleet": "Fleet",
+    "compliance": "Compliance",
+    "trust": "Trust & Provenance",
+    "releases": "Releases",
+    "plans": "Plans & Pricing",
+    "assistant": "AI Assistant",
+    "settings": "Settings"
+  },
+  "overview": {
+    "title": "Command Center",
+    "subtitle": "System status, security posture and open actions at a glance.",
+    "health_score": "Health",
+    "security_score": "Security",
+    "resonance": "Resonance",
+    "doctrine_state": "Doctrine State",
+    "open_actions": "Open Actions",
+    "threat_level": "Threat",
+    "last_update": "Last Update",
+    "quickstatus": "Quick Status"
+  },
+  "security": {
+    "title": "Security & Threats",
+    "subtitle": "Hardening status, threat landscape and sentinel activities.",
+    "posture": "Security Posture",
+    "controls": "Controls",
+    "findings": "Findings",
+    "threats": "Threats",
+    "sentinel": "Autonomous Sentinel",
+    "sentinel_hint": "Manage in the Autonomy cockpit.",
+    "auto_response": "Auto-Response",
+    "harden": "Hardening",
+    "one_click_harden": "One-Click Hardening",
+    "run_self_healing": "Self-Healing Tick"
+  },
+  "health": {
+    "title": "System Health",
+    "subtitle": "Resources, predictive health and self-diagnosis.",
+    "resources": "Resources",
+    "processes": "Processes",
+    "cpu": "CPU",
+    "ram": "RAM",
+    "disk": "Disk",
+    "swap": "Swap",
+    "load": "Load",
+    "uptime": "Uptime",
+    "sysinfo": "System Info",
+    "drivers": "Health Drivers",
+    "anomalies": "Anomalies",
+    "top_processes": "Top Processes",
+    "predictions": "Predictions"
+  },
+  "autonomy": {
+    "title": "Autonomy Cockpit",
+    "subtitle": "Safe, controlled steering of autonomous defense.",
+    "current_level": "Current autonomy level",
+    "sentinel": "Sentinel Detection",
+    "sentinel_desc": "Detect threats autonomously.",
+    "self_healing": "Self-Healing",
+    "self_healing_desc": "Apply reversible countermeasures automatically.",
+    "auto_block": "Auto-Block",
+    "auto_block_desc": "Block aggressive sources automatically.",
+    "learning": "Learning",
+    "manual": "Manual Control",
+    "containment": "Activate Containment",
+    "containment_confirm": "Activate defensive containment mode now?",
+    "updated": "Autonomy updated",
+    "token_hint": "Changing the autonomy level requires an operator token."
+  },
+  "actions": {
+    "title": "Actions & Approvals",
+    "subtitle": "Planned, simulated and executed changes.",
+    "queue": "Action Queue",
+    "priority": "Priority",
+    "action": "Action",
+    "risk": "Risk",
+    "control": "Control",
+    "state_change": "Change Doctrine State",
+    "simulate": "Simulate",
+    "apply": "Apply",
+    "rollback": "Rollback",
+    "why": "Why?",
+    "approval_required": "Approval Required",
+    "no_actions": "No open actions"
+  },
+  "fleet": {
+    "subtitle": "Manage your device fleet and policies.",
+    "overview": "Fleet Overview",
+    "intelligence": "Intelligence"
+  },
+  "hq": {
+    "subscription": "Subscription & Trial",
+    "trial_days_left": "days remaining in trial",
+    "start_trial": "Start trial",
+    "activate": "Activate",
+    "coupling": "Coupling Program",
+    "coupling_hint": "Generates a one-time install command for a customer device. The device then runs with full functionality, centrally steered and locally secured.",
+    "create_coupling": "Generate coupling program",
+    "enrolled": "enrolled",
+    "online": "online",
+    "capacity": "Server Capacity",
+    "calc": "Calculate",
+    "devices": "Coupled Devices (HQ)",
+    "capacity_ref": "Capacity – Reference Servers",
+    "max_devices": "Max devices"
+  },
+  "compliance": {
+    "subtitle": "Audit-ready reports and framework mappings.",
+    "oscal": "OSCAL JSON",
+    "report": "Executive Report",
+    "score": "Posture Score",
+    "controls": "Controls covered",
+    "findings": "Open Findings",
+    "frameworks": "Frameworks (indicative)",
+    "coverage": "Coverage"
+  },
+  "trust": {
+    "subtitle": "Artifact trust, signatures, SBOM and attestations.",
+    "status": "Trust Status",
+    "provenance": "Provenance & Evidence"
+  },
+  "releases": {
+    "subtitle": "Release gates, hardening, attestations and reproducibility.",
+    "build": "Build",
+    "verify": "Verify",
+    "gate": "Release Gate",
+    "status": "Release Status"
+  },
+  "plans": {
+    "title": "Plans & Pricing",
+    "subtitle": "From a single workstation to a sovereign fleet control plane."
+  },
+  "harden": {
+    "intro": "Choose a hardening profile. Every change is simulated first, snapshotted and is reversible (timed rollback).",
+    "preview_hint": "Preview of all steps. Each action is reversible (snapshot + timed rollback). Only \"Apply\" changes the system — and only if doctrine permits.",
+    "apply": "Apply",
+    "apply_hint": "Applying the hardening requires an operator token.",
+    "applying": "Applying hardening…"
+  },
+  "operator": {
+    "required": "Operator approval required",
+    "hint": "This privileged action requires an operator token."
+  },
+  "assistant": {
+    "title": "DOKTRIN AI Assistant",
+    "subtitle": "Ask for explanations, recommendations or approvals.",
+    "placeholder": "Describe a problem or ask about protection / optimization / fleet...",
+    "send": "Send",
+    "thinking": "Thinking...",
+    "empty": "How can I protect or optimize your system?"
+  },
+  "settings": {
+    "subtitle": "Language, theme, operator token and notifications.",
+    "appearance": "Appearance",
+    "language": "Language",
+    "theme": "Theme",
+    "operator": "Operator",
+    "operator_token": "Operator Token",
+    "token_hint": "Required for apply, hardening, autonomy changes and state transitions. Stored only in this browser session.",
+    "token_saved": "Operator token saved."
+  },
+  "common": {
+    "theme": "Theme",
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "details": "Details",
+    "unknown": "Unknown",
+    "critical": "Critical",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info"
+  }
+}

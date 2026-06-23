@@ -1,0 +1,15 @@
+{
+  "baseline": "observe_only or safe_mode with valid audit trail",
+  "rollback_vectors": [
+    "state transition rollback",
+    "snapshot restore",
+    "fleet registry restore",
+    "emergency_freeze",
+    "connector disable"
+  ],
+  "recovery_constraints": [
+    "no live mutation without validation",
+    "operator approval for privileged paths",
+    "containment before optimization during incidents"
+  ]
+}

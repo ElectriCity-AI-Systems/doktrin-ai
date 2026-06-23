@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "temperature_warn_c": 82,
+  "temperature_critical_c": 88,
+  "memory_warn_percent": 90,
+  "utilization_warn_percent": 95,
+  "allow_local_protective_actions": false,
+  "feature_flags": {
+    "dcgm_enrichment": true,
+    "process_awareness": true
+  }
+}

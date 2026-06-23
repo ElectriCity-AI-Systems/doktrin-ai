@@ -1,0 +1,9 @@
+{
+  "sunset_rules": [
+    "disable privileged endpoints",
+    "archive audit trail",
+    "revoke operator tokens",
+    "remove local registry or handoff to successor system"
+  ],
+  "archive_policy": "audit-ready retention before deletion"
+}

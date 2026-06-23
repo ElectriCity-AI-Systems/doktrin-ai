@@ -1,0 +1,125 @@
+{
+  "default_profile": "dev",
+  "profiles": {
+    "dev": {
+      "include_paths": [
+        "app.py",
+        "doktrin_engine.py",
+        "modules",
+        "templates",
+        "static",
+        "config",
+        "docs",
+        "governance",
+        "deploy",
+        "scripts",
+        "tests",
+        "README.md",
+        "requirements.txt",
+        "install.sh",
+        "stop.sh",
+        "Doktrin04.04.2026-Version-8.0.txt"
+      ],
+      "exclude_globs": [],
+      "docs_minimum": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/release-gates.md"
+      ],
+      "gate_profile": "dev",
+      "ship_tests": true,
+      "require_signed_packages": false
+    },
+    "pilot": {
+      "include_paths": [
+        "app.py",
+        "doktrin_engine.py",
+        "modules",
+        "templates",
+        "static",
+        "config",
+        "docs",
+        "governance",
+        "deploy",
+        "scripts",
+        "README.md",
+        "requirements.txt",
+        "install.sh",
+        "stop.sh",
+        "Doktrin04.04.2026-Version-8.0.txt"
+      ],
+      "exclude_globs": [],
+      "docs_minimum": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/release-gates.md",
+        "docs/install-upgrade-rollback.md"
+      ],
+      "gate_profile": "pilot",
+      "ship_tests": false,
+      "require_signed_packages": true
+    },
+    "prod": {
+      "include_paths": [
+        "app.py",
+        "doktrin_engine.py",
+        "modules",
+        "templates",
+        "static",
+        "config",
+        "docs",
+        "governance",
+        "deploy",
+        "scripts",
+        "README.md",
+        "requirements.txt",
+        "install.sh",
+        "stop.sh",
+        "Doktrin04.04.2026-Version-8.0.txt"
+      ],
+      "exclude_globs": [],
+      "docs_minimum": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/release-gates.md",
+        "docs/install-upgrade-rollback.md",
+        "docs/release-hygiene.md"
+      ],
+      "gate_profile": "prod",
+      "ship_tests": false,
+      "require_signed_packages": true
+    },
+    "sovereign": {
+      "include_paths": [
+        "app.py",
+        "doktrin_engine.py",
+        "modules",
+        "templates",
+        "static",
+        "config",
+        "docs",
+        "governance",
+        "deploy",
+        "scripts",
+        "README.md",
+        "requirements.txt",
+        "install.sh",
+        "stop.sh",
+        "Doktrin04.04.2026-Version-8.0.txt"
+      ],
+      "exclude_globs": [],
+      "docs_minimum": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/release-gates.md",
+        "docs/install-upgrade-rollback.md",
+        "docs/release-hygiene.md",
+        "docs/release-attestations.md",
+        "docs/reproducible-builds.md"
+      ],
+      "gate_profile": "sovereign",
+      "ship_tests": false,
+      "require_signed_packages": true
+    }
+  }
+}

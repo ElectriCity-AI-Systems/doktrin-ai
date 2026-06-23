@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "local_files": [],
+  "manual_advisories": [
+    {
+      "advisory_id": "DOKTRIN-LOCAL-2026-0001",
+      "title": "Beispielhinweis fuer veraltete Runtime-Komponenten",
+      "severity": "LOW",
+      "affected_components": [
+        "runtime-adapter"
+      ],
+      "summary": "Lokaler Beispielhinweis fuer Matching- und VEX-Logik."
+    }
+  ]
+}

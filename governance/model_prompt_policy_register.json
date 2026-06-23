@@ -1,0 +1,36 @@
+{
+  "model_layer": {
+    "default_model": "gemini-2.5-flash",
+    "provider": "google-genai",
+    "status": "optional, nicht fundamentkritisch"
+  },
+  "policy_layer": {
+    "foundation": "Doktrin 8.0",
+    "guards": [
+      "operator_auth",
+      "change_executor",
+      "security_guard",
+      "rollback_manager"
+    ]
+  },
+  "prompt_layer": {
+    "status": "chat-relevant, aber nicht fundamentkritisch fuer die Suite-Governance"
+  },
+  "memory_layer": {
+    "persistent_memory": "fleet_registry.json",
+    "session_memory": "runtime only"
+  },
+  "tool_layer": {
+    "matrix_file": "governance/tool_connector_matrix.json"
+  },
+  "retrieval_layer": {
+    "status": "noch begrenzt, keine produktive externe RAG-Pipeline"
+  },
+  "orchestration_layer": {
+    "status": "single-control-plane orchestration",
+    "owners": [
+      "UbuntuControlPlane",
+      "DocktrinEngine"
+    ]
+  }
+}

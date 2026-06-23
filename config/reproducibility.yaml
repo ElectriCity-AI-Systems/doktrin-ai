@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "stable_archive_format": "tar",
+  "normalize_timestamps": true,
+  "default_timestamp": "2026-01-01T00:00:00Z"
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}DOKTRIN-AI{% endblock %}</title>
+  <meta name="description" content="DOKTRIN-AI: Doctrine-governed, telemetry-native, evidence-driven Ubuntu Control Plane" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/css/design-system.css" />
+  <link rel="stylesheet" href="/static/css/enhancements.css" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="app-header" role="banner">
+      <div class="header-left">
+        <a href="/" class="brand" aria-label="DOKTRIN-AI Home">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <circle cx="14" cy="14" r="12" stroke="url(#lg)" stroke-width="2"/>
+              <path d="M14 6v8l5 3" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="lg" x1="2" y1="2" x2="26" y2="26">
+                  <stop offset="0%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">DOKTRIN-AI</span>
+            <span class="brand-sub" data-i18n="brand.subtitle">Doktrin 8.0 · Protect · Govern · Control Plane</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <div class="status-pill" id="header-doctrine-state" aria-live="polite">
+          <span class="status-dot" id="header-state-dot"></span>
+          <span id="header-state-label">observe_only</span>
+        </div>
+        <div class="score-pill" title="Resonance">
+          <span class="score-label">RESONANZ</span>
+          <span id="header-resonance" class="score-value success">LOW</span>
+        </div>
+        <div class="score-pill" title="Security Score">
+          <span class="score-label">SECURITY</span>
+          <span id="header-security-score" class="score-value success">—</span>
+        </div>
+        <div class="score-pill" title="Health Score">
+          <span class="score-label">HEALTH</span>
+          <span id="header-health-score" class="score-value success">—</span>
+        </div>
+        <div class="score-pill hidden-xs">
+          <span class="score-label">HOST</span>
+          <span id="header-hostname" class="score-value font-mono text-muted">ubuntu</span>
+        </div>
+        <span class="conn-indicator online" id="conn-indicator" title="Verbunden" aria-hidden="true"></span>
+        <button class="btn btn-ghost btn-sm cmd-trigger" id="cmd-trigger" aria-label="Befehlspalette (Ctrl/Cmd+K)" title="Befehlspalette (Ctrl/Cmd+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <kbd class="cmd-kbd hidden-xs">⌘K</kbd>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="theme-toggle" aria-label="Theme wechseln" title="Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="sidebar" role="navigation" aria-label="Hauptnavigation">
+      <div class="sidebar-section" data-i18n="nav.main">Hauptmenü</div>
+      <a href="#overview" class="nav-item active" data-page="overview" data-i18n="nav.overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Übersicht</span>
+        <span class="nav-badge hidden" id="nav-badge-overview">0</span>
+      </a>
+      <a href="#security" class="nav-item" data-page="security" data-i18n="nav.security">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Sicherheit</span>
+        <span class="nav-badge hidden" id="nav-badge-security">0</span>
+      </a>
+      <a href="#health" class="nav-item" data-page="health" data-i18n="nav.health">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>System Health</span>
+        <span class="nav-badge hidden" id="nav-badge-health">0</span>
+      </a>
+      <a href="#autonomy" class="nav-item" data-page="autonomy" data-i18n="nav.autonomy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>
+        <span>Autonomie</span>
+        <span class="nav-badge hidden" id="nav-badge-autonomy">0</span>
+      </a>
+      <a href="#actions" class="nav-item" data-page="actions" data-i18n="nav.actions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Aktionen</span>
+        <span class="nav-badge hidden" id="nav-badge-actions">0</span>
+      </a>
+      <a href="#fleet" class="nav-item" data-page="fleet" data-i18n="nav.fleet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Fleet</span>
+      </a>
+
+      <div class="sidebar-section" data-i18n="nav.governance">Governance</div>
+      <a href="#compliance" class="nav-item" data-page="compliance" data-i18n="nav.compliance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span>Compliance</span>
+      </a>
+      <a href="#trust" class="nav-item" data-page="trust" data-i18n="nav.trust">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Trust & Provenance</span>
+      </a>
+      <a href="#releases" class="nav-item" data-page="releases" data-i18n="nav.releases">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Releases</span>
+      </a>
+
+      <div class="sidebar-section" data-i18n="nav.business">Business</div>
+      <a href="#plans" class="nav-item" data-page="plans" data-i18n="nav.plans">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0-2 2c0 1.1.9 2 2 2h4v-4h-4z"/></svg>
+        <span>Pläne & Preise</span>
+      </a>
+
+      <div class="sidebar-section" data-i18n="nav.tools">Tools</div>
+      <a href="#assistant" class="nav-item" data-page="assistant" data-i18n="nav.assistant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>AI-Assistent</span>
+      </a>
+      <a href="#settings" class="nav-item" data-page="settings" data-i18n="nav.settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Einstellungen</span>
+      </a>
+
+      <button class="theme-toggle" id="sidebar-theme-toggle" aria-label="Theme wechseln">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <span data-i18n="common.theme">Theme</span>
+      </button>
+    </nav>
+
+    <main class="main-content" role="main" id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <nav class="mobile-nav" role="navigation" aria-label="Mobile Navigation">
+    <button data-page="overview" aria-label="Übersicht"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>Overview</span></button>
+    <button data-page="security" aria-label="Sicherheit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Security</span></button>
+    <button data-page="actions" aria-label="Aktionen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Actions</span></button>
+    <button data-page="assistant" aria-label="Assistent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>AI</span></button>
+  </nav>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

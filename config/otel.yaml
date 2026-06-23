@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "collector_endpoint": "",
+  "protocol": "http-json",
+  "timeout_seconds": 2,
+  "service_name": "doktrin-ai",
+  "local_jsonl_fallback": true,
+  "local_sqlite_fallback": true,
+  "feature_flags": {
+    "emit_snapshot_events": true,
+    "emit_execution_events": true,
+    "emit_runtime_events": true
+  }
+}

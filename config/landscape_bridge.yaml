@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "client_config_path": "/etc/landscape/client.conf",
+  "binary_candidates": ["landscape-config", "landscape-client"],
+  "sync_inventory": true,
+  "sync_package_state": true
+}

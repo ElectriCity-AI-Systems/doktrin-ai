@@ -1,0 +1,12 @@
+{
+  "config_path": "/etc/ssh/sshd_config",
+  "managed_dropin_path": "/etc/ssh/sshd_config.d/50-doktrin-ai.conf",
+  "reload_service": "ssh",
+  "allowlist_parameters": {
+    "PasswordAuthentication": "no",
+    "PermitRootLogin": "no",
+    "PubkeyAuthentication": "yes",
+    "MaxAuthTries": "3",
+    "KbdInteractiveAuthentication": "no"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "profiles": [
+    "minimal",
+    "operations",
+    "compliance",
+    "sovereign"
+  ]
+}

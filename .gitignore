@@ -1,0 +1,79 @@
+# ============================================================
+# DOKTRIN-AI — .gitignore
+# Keep secrets and machine-local runtime state OUT of the repo.
+# ============================================================
+
+# --- Secrets / credentials (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+storage/fleet_secret.key
+config/operator_tokens.json
+config/operator_tokens.*.json
+!config/operator_tokens.example.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Runtime state / generated data (machine-local) ---
+storage/*.db
+storage/*.db-journal
+storage/*.db-wal
+storage/*.db-shm
+storage/*.jsonl
+storage/*.json
+!storage/.gitkeep
+storage/behavioral_baseline.json
+storage/persistence_fingerprints.json
+storage/observation_windows.json
+storage/subscriptions.json
+storage/enrollments.json
+
+# Keep the SQL schemas (they define structure, not data)
+!storage/*.sql
+
+# Root-level runtime artifacts
+audit_log.jsonl
+fleet_registry.json
+startup_log.txt
+*.log
+
+# --- Host-generated systemd units (leak absolute paths) ---
+deploy/systemd/*.local.service
+
+# --- Snapshots / backups (host-specific state captures) ---
+.snapshots/
+.backups/
+
+# --- Generated exports (SBOM/OSCAL/attestations/releases/packages) ---
+exports/attestations/*
+exports/oscal/*
+exports/packages/*
+exports/releases/*
+exports/sbom/*
+!exports/**/.gitkeep
+
+# --- Editor / OS noise ---
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.codex

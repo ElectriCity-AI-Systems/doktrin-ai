@@ -1,0 +1,7 @@
+{
+  "change_record": "Doktrin 8.0 foundation uplift",
+  "baseline_before": "legacy mixed doctrine baseline",
+  "baseline_after": "Doktrin 8.0 structured governance suite",
+  "approval_required_for_future_mutations": true,
+  "canary_required_for_external_writes": true
+}

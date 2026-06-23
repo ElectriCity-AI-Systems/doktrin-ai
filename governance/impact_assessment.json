@@ -1,0 +1,28 @@
+{
+  "assessment_id": "doktrin-suite-impact-v8",
+  "summary": "Die Suite wirkt aktuell primar beobachtend und governance-steuernd. Kritische Risiken entstehen durch falsche Sicherheitsbewertungen, unzureichende Freigabepfade oder spaetere externe Wirkpfade.",
+  "dimensions": {
+    "individuals": "mittel - falsche Diagnosen oder unklare Freigaben koennen Administratoren fehlleiten",
+    "groups_society": "niedrig bis mittel - spaeter steigend bei multi-tenant Fleet-Betrieb",
+    "fairness": "niedrig - derzeit kaum personenbezogene Klassifikation, aber spaeter fuer Tenants/Policies beobachten",
+    "privacy": "mittel - Hostmetrik, Log- und Portdaten koennen sensible Betriebsinformationen enthalten",
+    "manipulation": "mittel - Prompt-, Tool- oder Policy-Umgehung muss verhindert werden",
+    "reputation": "mittel - falsche Security-Claims oder Ausfaelle einer Control Plane schaden dem Vertrauen",
+    "scaling_risk": "hoch - bei externer Device-Steuerung steigt Blast Radius stark",
+    "misuse_by_third_parties": "hoch - besonders relevant fuer agentische Erweiterungen"
+  },
+  "required_controls": [
+    "operator_auth",
+    "change_executor",
+    "artifact_register",
+    "tool_scope_matrix",
+    "rollback_recovery_plan",
+    "compliance_mapping"
+  ],
+  "review_trigger": [
+    "neue Tool-Klasse",
+    "externer Write-Pfad",
+    "neue Modell- oder Agentenschicht",
+    "tenant-separierter Serverbetrieb"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "system_name": "DOKTRIN-AI Control Plane Suite",
+  "system_version": "8.0-foundation",
+  "doctrine_version": "8.0",
+  "owner": "Platform Owner",
+  "validator": "Safety Validator",
+  "operator": "Authorized Operator",
+  "auditor": "Governance Auditor",
+  "purpose": "Doktrinkonforme Ubuntu- und Fleet-Control-Plane fuer Beobachtung, Sicherheitsbewertung, Aktionsplanung und spaetere serverseitige Geraeteverwaltung.",
+  "scope": "lokal, hybrid, on-prem, edge und spaeter tenant-separierte Serversteuerung",
+  "jurisdiction": "EU / DE konfigurierbar",
+  "risk_class": "R1",
+  "data_classes": [
+    "intern",
+    "sicherheitskritisch",
+    "retrieval-geeignet"
+  ],
+  "write_capabilities": [
+    "state_transition_controlled",
+    "local_registry_write",
+    "audit_log_write"
+  ],
+  "external_effects": [
+    "derzeit keine direkten externen Produktionswrites"
+  ],
+  "monitoring_signals": [
+    "system_metrics",
+    "security_posture",
+    "governance_artifact_completeness",
+    "fleet_registry"
+  ],
+  "kill_switch": "emergency_freeze",
+  "fallback": "observe_only",
+  "rollback": "rollback_mode + rollback_manager",
+  "sunset_policy": "decommissioning_plan.json"
+}

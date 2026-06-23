@@ -1,0 +1,16 @@
+{
+  "identities": [
+    {
+      "id": "local-operator",
+      "issuer": "local-hmac",
+      "artifact_types": [
+        "policy_package",
+        "doctrine_package"
+      ],
+      "roles": [
+        "operator",
+        "admin"
+      ]
+    }
+  ]
+}

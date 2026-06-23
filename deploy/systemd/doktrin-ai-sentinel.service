@@ -1,0 +1,25 @@
+[Unit]
+Description=DOKTRIN-AI Sentinel Daemon (Hintergrunduebewachung und adaptive Abwehr)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/doktrin-ai
+EnvironmentFile=/opt/doktrin-ai/.env
+ExecStart=/opt/doktrin-ai/.venv/bin/python monitor_daemon.py
+Restart=on-failure
+RestartSec=5
+# Ressourcenschonend: niedrige CPU-Prioritaet, gedeckeltes CPU-Budget.
+Nice=10
+CPUWeight=20
+CPUQuota=25%
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/doktrin-ai /etc/ssh /etc/ufw /etc/fail2ban /etc/sysctl.d
+
+[Install]
+WantedBy=multi-user.target

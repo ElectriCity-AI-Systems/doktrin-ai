@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "sharing_mode": "anonymized_patterns_only",
+  "feature_flags": {
+    "baseline_signatures": true,
+    "incident_templates": true,
+    "policy_export": true
+  },
+  "policy_version": "2026.04",
+  "signature_secret_env": "DOKTRIN_POLICY_FEDERATION_SECRET"
+}

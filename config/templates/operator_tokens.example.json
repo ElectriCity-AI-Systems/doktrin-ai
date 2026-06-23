@@ -1,0 +1,7 @@
+{
+  "alice": {
+    "token": "replace-me",
+    "role": "admin",
+    "scopes": ["apply", "rollback", "state_transition", "policy_reload", "emergency", "release_build"]
+  }
+}

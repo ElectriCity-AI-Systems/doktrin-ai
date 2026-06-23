@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "default_window_seconds": 90,
+  "default_checks": ["load", "memory", "disk"],
+  "actions": {
+    "firewall.apply_baseline": {
+      "window_seconds": 120,
+      "checks": ["ufw_status", "ssh_port", "load", "memory"]
+    },
+    "ssh.apply_baseline": {
+      "window_seconds": 120,
+      "checks": ["ssh_syntax", "ssh_port", "load", "memory"]
+    },
+    "patch.apply_security_updates": {
+      "window_seconds": 180,
+      "checks": ["load", "memory", "disk"]
+    },
+    "service.restart_allowed": {
+      "window_seconds": 90,
+      "checks": ["service_active", "load", "memory"]
+    },
+    "resource.tune_swappiness": {
+      "window_seconds": 90,
+      "checks": ["memory", "load"]
+    }
+  }
+}

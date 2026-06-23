@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "source_id": "local_os_metrics",
+      "class": "intern",
+      "purpose": "Systembeobachtung",
+      "rights_status": "lokaler Betriebszugriff",
+      "freshness": "live",
+      "retrieval_allowed": true
+    },
+    {
+      "source_id": "local_auth_logs",
+      "class": "sicherheitskritisch",
+      "purpose": "Auth-Anomalieerkennung",
+      "rights_status": "nur read-only mit geringstem noetigen Privileg",
+      "freshness": "near-real-time",
+      "retrieval_allowed": false
+    },
+    {
+      "source_id": "doktrin_8_master_text",
+      "class": "intern",
+      "purpose": "Governance-Fundament",
+      "rights_status": "lokale Projektdatei",
+      "freshness": "versioniert",
+      "retrieval_allowed": true
+    }
+  ]
+}

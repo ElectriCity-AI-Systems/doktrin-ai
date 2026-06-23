@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "feature_flags": {
+    "action_arbitration": true,
+    "memory_persistence": true,
+    "sovereign_release_guard": true
+  },
+  "priority_bias": {
+    "protection": 8,
+    "containment": 10,
+    "observation": 3,
+    "optimization": -6
+  }
+}

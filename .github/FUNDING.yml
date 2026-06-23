@@ -1,0 +1,13 @@
+# "Pay what you want" — DOKTRIN-AI is free for noncommercial use.
+# Voluntary support funds continued development. Fill in your real handles,
+# then remove any lines you don't use (empty/placeholder values look broken).
+
+github: # your-github-username        # enables GitHub Sponsors button
+# ko_fi: yourname
+# buy_me_a_coffee: yourname
+# liberapay: yourname
+# open_collective: doktrin-ai
+# polar: yourname
+custom:
+  - "https://github.com/sponsors/your-github-username"
+  # - "https://www.paypal.me/yourname"

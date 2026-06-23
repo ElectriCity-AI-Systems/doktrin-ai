@@ -1,0 +1,36 @@
+{
+  "tools": [
+    {
+      "name": "system_observer",
+      "class": "Read",
+      "approval": "none",
+      "dry_run": true,
+      "post_action_validation": "not_applicable",
+      "recovery": "not_required"
+    },
+    {
+      "name": "security_guard",
+      "class": "Analyze",
+      "approval": "none",
+      "dry_run": true,
+      "post_action_validation": "confidence_and_observability_check",
+      "recovery": "not_required"
+    },
+    {
+      "name": "change_executor",
+      "class": "Infra-Change",
+      "approval": "operator_token_or_breakglass",
+      "dry_run": false,
+      "post_action_validation": "required",
+      "recovery": "rollback_mode + rollback_manager"
+    },
+    {
+      "name": "fleet_manager",
+      "class": "Write",
+      "approval": "system_internal_only",
+      "dry_run": false,
+      "post_action_validation": "registry_consistency_check",
+      "recovery": "local file restore"
+    }
+  ]
+}

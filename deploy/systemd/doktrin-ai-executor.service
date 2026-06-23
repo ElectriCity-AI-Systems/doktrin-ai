@@ -1,0 +1,21 @@
+[Unit]
+Description=DOKTRIN-AI Local Executor Tick
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/doktrin-ai
+EnvironmentFile=/opt/doktrin-ai/.env
+ExecStart=/opt/doktrin-ai/.venv/bin/python executor_tick.py
+Restart=on-failure
+RestartSec=5
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/doktrin-ai /etc/ssh /etc/ufw /etc/fail2ban /etc/sysctl.d
+
+[Install]
+WantedBy=multi-user.target

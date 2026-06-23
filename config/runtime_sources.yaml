@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "rescan_interval_seconds": 30,
+  "tetragon": {
+    "enabled": true,
+    "binary_candidates": ["tetra", "tetragon"],
+    "log_paths": [
+      "/var/log/tetragon/tetragon.log",
+      "/var/log/tetragon/events.jsonl"
+    ]
+  },
+  "falco": {
+    "enabled": true,
+    "binary_candidates": ["falco"],
+    "log_paths": [
+      "/var/log/falco/falco.log",
+      "/var/log/falco/events.json"
+    ]
+  }
+}

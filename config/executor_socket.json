@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "required": false,
+  "allow_local_fallback": true,
+  "socket_path": "/tmp/doktrin-ai-executor.sock",
+  "socket_mode": "0600",
+  "read_timeout_seconds": 5
+}

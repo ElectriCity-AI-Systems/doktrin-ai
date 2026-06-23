@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to DOKTRIN-AI are documented here.
+Format loosely follows [Keep a Changelog](https://keepachangelog.com/);
+versioning is [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+## [3.0.0] - 2026-06-23
+
+First public "pay what you want" release.
+
+### Added
+- **v3 capability layer & UI rebuild** — explainable Health Score
+  (`modules/health_score.py`), One-Click Hardening profiles
+  (`modules/hardening_orchestrator.py`), Autonomy cockpit
+  (`modules/autonomy_manager.py`), Executive/compliance report
+  (`modules/executive_report.py`); reconciled frontend to the real
+  `control_plane.snapshot()` contract; de/en i18n; command palette; design tokens.
+- **Server mode / Fleet-HQ** (`DOKTRIN_SERVER_MODE=1`, off by default) — central
+  remote management: 30-day trial → subscription → coupling program → steering of
+  customer devices. `modules/subscription_manager.py`,
+  `modules/enrollment_manager.py`, `modules/capacity_planner.py`. The central
+  enqueues only reversible, allowlisted actions; the edge re-validates each
+  through its own `can_apply_change` gate (consent-based, revocable, fail-closed).
+- Tests for all new modules; full suite green.
+
+### Licensing
+- Published under a layered model: **PolyForm Noncommercial 1.0.0** for the code;
+  doctrine/safety/architecture/brand **All Rights Reserved**; commercial use via
+  a separate **Doktrin AI Commercial License**; Fleet-HQ/B2B as a separate paid
+  tier. See `LICENSE`, `NOTICE`, `LICENSING.md`.
+- Added `.gitignore`, `.env.example`, `SECURITY.md`, `CONTRIBUTING.md`,
+  `CODE_OF_CONDUCT.md`, GitHub funding config for public release.

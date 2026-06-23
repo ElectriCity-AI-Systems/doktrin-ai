@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "auto_block_sources": false,
+  "auth_cache_seconds": 25.0,
+  "persistence_cache_seconds": 60.0,
+  "thresholds": {
+    "auth_failure_hard": 12,
+    "auth_failure_zscore": 3.0,
+    "compromise_failure_min": 6,
+    "connection_surge_zscore": 3.5,
+    "connection_floor": 80,
+    "block_source_failure_min": 20,
+    "new_port_high_risk": [21, 23, 25, 135, 139, 445, 1433, 2375, 3306, 3389, 5432, 5900, 6379, 9200, 27017]
+  },
+  "persistence_watch": [
+    "/etc/crontab",
+    "/etc/cron.d",
+    "/etc/passwd",
+    "/etc/sudoers.d",
+    "/etc/systemd/system",
+    "/root/.ssh/authorized_keys"
+  ],
+  "learning": {
+    "warmup_observations": 50,
+    "alpha": 0.08,
+    "flush_seconds": 20.0,
+    "flush_every": 10
+  },
+  "daemon": {
+    "base_interval": 30,
+    "min_interval": 8,
+    "max_interval": 120,
+    "self_healing": true,
+    "heartbeat_every": 10
+  }
+}

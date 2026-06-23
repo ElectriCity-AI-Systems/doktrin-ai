@@ -1,0 +1,7 @@
+{
+  "management_ports_tcp": [22, 5000],
+  "public_allowlist_tcp": [22, 80, 443],
+  "public_allowlist_udp": [],
+  "blocked_sources": [],
+  "executor_local_only": true
+}

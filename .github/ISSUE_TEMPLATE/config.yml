@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "🔒 Report a security vulnerability"
+    url: https://github.com/<your-org>/doktrin-ai/security/advisories/new
+    about: "Please report vulnerabilities privately — see SECURITY.md. Do not open a public issue."
+  - name: "💼 Commercial / Fleet-HQ / OEM licensing"
+    url: mailto:pierrestephan57@gmail.com
+    about: "Need a commercial or Fleet-HQ paid license? Contact us."

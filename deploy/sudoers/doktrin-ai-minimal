@@ -1,0 +1,15 @@
+# DOKTRIN-AI minimal sudoers example
+# Review exact binary paths with `command -v` before deploying.
+# Do NOT enable broad ALL privileges.
+#
+# Example:
+#   sudo visudo -f /etc/sudoers.d/doktrin-ai
+#
+# Cmnd_Alias DOKTRIN_FIREWALL = /usr/sbin/ufw
+# Cmnd_Alias DOKTRIN_FAIL2BAN = /usr/bin/fail2ban-client, /usr/bin/systemctl restart fail2ban
+# Cmnd_Alias DOKTRIN_SSH = /usr/sbin/sshd -t -f /etc/ssh/sshd_config, /usr/bin/systemctl reload ssh
+# Cmnd_Alias DOKTRIN_PATCH = /usr/bin/apt-get update, /usr/bin/apt-get install --only-upgrade -y *
+# Cmnd_Alias DOKTRIN_SERVICE = /usr/bin/systemctl restart *, /usr/bin/systemctl stop *, /usr/bin/systemctl is-active *
+# Cmnd_Alias DOKTRIN_RESOURCE = /usr/bin/journalctl --vacuum-size=*, /usr/sbin/sysctl -p /etc/sysctl.d/99-doktrin-ai.conf
+#
+# doktrin-ai ALL=(root) NOPASSWD: DOKTRIN_FIREWALL, DOKTRIN_FAIL2BAN, DOKTRIN_SSH, DOKTRIN_PATCH, DOKTRIN_SERVICE, DOKTRIN_RESOURCE

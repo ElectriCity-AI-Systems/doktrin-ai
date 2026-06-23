@@ -1,0 +1,23 @@
+{
+  "frameworks": [
+    "NIST AI RMF",
+    "NIST SP 800-218A",
+    "ISO/IEC 42001",
+    "ISO/IEC 42005",
+    "OWASP LLM / GenAI Security",
+    "SLSA",
+    "C2PA",
+    "EU AI Act",
+    "GPAI Code of Practice"
+  ],
+  "mapped_controls": [
+    "system_register",
+    "risk_classification",
+    "impact_assessment",
+    "operator_auth",
+    "change_executor",
+    "rollback_recovery",
+    "audit_export",
+    "post_deployment_monitoring"
+  ]
+}
