@@ -181,6 +181,25 @@ textarea:focus-visible, .nav-item:focus-visible, [tabindex]:focus-visible {
 .btn-donate:active { transform: translateY(0); }
 .btn-donate span[aria-hidden] { color: #ff5a8a; }
 
+/* sidebar persistent donate link */
+.nav-donate {
+  display: flex; align-items: center; gap: .65rem;
+  margin: var(--space-2, 8px) var(--space-3, 12px) 0;
+  padding: .6rem .8rem; border-radius: 10px;
+  font-size: .9rem; font-weight: 600; text-decoration: none;
+  color: #fff; background: linear-gradient(135deg, #0070ba, #00a6e0);
+  box-shadow: 0 2px 10px rgba(0,112,186,.3);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.nav-donate svg { width: 18px; height: 18px; flex: none; }
+.nav-donate:hover { transform: translateY(-1px); filter: brightness(1.07); box-shadow: 0 4px 16px rgba(0,112,186,.45); }
+.nav-donate:active { transform: translateY(0); }
+
+/* header heart/donate button */
+.header-donate { display: inline-flex; align-items: center; gap: .4rem; color: #ff5a8a; }
+.header-donate:hover { color: #ff2e6e; }
+.header-donate svg { fill: currentColor; stroke: currentColor; }
+
 /* ── reduced motion ──────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }

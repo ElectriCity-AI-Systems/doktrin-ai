@@ -12,6 +12,7 @@ import {
 } from './ui.js';
 
 const POLL_INTERVAL_MS = 5000;
+const DONATE_URL = 'https://www.paypal.com/donate/?hosted_button_id=M5YN7K6JRF72L';
 let currentPage = 'overview';
 let lastStatus = null;
 let lastAutonomy = null;
@@ -448,6 +449,7 @@ function initCommandPalette() {
     { id: 'self-heal', label: 'Self-Healing Tick ausführen', icon: '✚', run: () => privileged('Self-Healing Tick', () => api.postSelfHealingTick()) },
     { id: 'report', label: 'Executive Report (PDF) öffnen', icon: '📄', run: () => window.open(api.executiveReportUrl, '_blank') },
     { id: 'theme', label: 'Theme wechseln', icon: '◐', run: () => $('#theme-toggle')?.click() },
+    { id: 'donate', label: 'DOKTRIN-AI unterstützen (Spenden via PayPal)', icon: '❤', run: () => window.open(DONATE_URL, '_blank', 'noopener') },
   ];
   let overlay = $('#cmd-palette');
   if (!overlay) {
@@ -866,6 +868,7 @@ function fwLabel(s) { return { covered: 'Abgedeckt', partial: 'Teilweise', gap: 
 function applyTranslations() {
   $$('[data-i18n]').forEach(el => { const txt = t(el.dataset.i18n); if (txt !== el.dataset.i18n) el.textContent = txt; });
   $$('[data-i18n-placeholder]').forEach(el => { const txt = t(el.dataset.i18nPlaceholder); if (txt !== el.dataset.i18nPlaceholder) el.placeholder = txt; });
+  $$('[data-i18n-title]').forEach(el => { const txt = t(el.dataset.i18nTitle); if (txt !== el.dataset.i18nTitle) el.title = txt; });
 }
 document.addEventListener('i18n:changed', applyTranslations);
 

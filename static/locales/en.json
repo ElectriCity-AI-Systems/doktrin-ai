@@ -145,7 +145,8 @@
     "subtitle": "From a single workstation to a sovereign fleet control plane.",
     "support_title": "Support DOKTRIN-AI",
     "support_desc": "DOKTRIN-AI is free for noncommercial use — pay what you want. If the suite helps you, a voluntary donation is appreciated and funds continued development. Commercial & Fleet-HQ use is covered by a separate license.",
-    "donate": "Donate via PayPal"
+    "donate": "Donate via PayPal",
+    "donate_short": "Donate"
   },
   "harden": {
     "intro": "Choose a hardening profile. Every change is simulated first, snapshotted and is reversible (timed rollback).",
