@@ -2,7 +2,7 @@
 # Voluntary support funds continued development. Fill in your real handles,
 # then remove any lines you don't use (empty/placeholder values look broken).
 
-github: # your-github-username        # enables GitHub Sponsors button
+# github: your-github-username        # uncomment to enable the GitHub Sponsors button
 # ko_fi: yourname
 # buy_me_a_coffee: yourname
 # liberapay: yourname
